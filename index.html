@@ -51,16 +51,55 @@ for(let i=0;i<6;i++){let x=x0+i*dx;out+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'"
 for(let j=0;j<=4;j++){let y=y0+j*dy;out+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x0+5*dx)+'" y2="'+y+'" stroke="#77796f" stroke-width="'+(j===0?3:1)+'"/>'}
 for(let i=0;i<6;i++){let f=s[i];if(f>0){let x=x0+i*dx,y=y0+(f-.5)*dy;out+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="#53634e"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle" font-size="8" fill="white">'+(s[6][i]||"")+'</text>'}}
 return out+'</svg>'}
-function drawTabStaff(){
- const ys=[18,36,54,72,90,108];
- const lines=ys.map(y=>'<line class="string" x1="24" y1="'+y+'" x2="96%" y2="'+y+'"/>').join("");
- return '<div class="tab-preview"><svg class="tab-svg" viewBox="0 0 640 126" role="img" aria-label="Leeres Tabulatur-System mit doppelter Anfangslinie">'+lines+'<line class="startbar" x1="24" y1="15" x2="24" y2="111"/><line class="startbar" x1="29" y1="15" x2="29" y2="111"/></svg><div class="tab-preview-label">Tabulatur-System · doppelte Anfangslinie · Noten werden auf den Saitenlinien platziert</div></div>';
+const tabPatterns={
+ landslide:{
+  label:"Landslide · Intro-Motiv · ♩ = 74",
+  // Saiten von oben nach unten: e, B, G, D, A, E
+  events:[
+   [[2,"0"],[3,"2"],[4,"3"]],
+   [[1,"1"],[3,"2"],[4,"3"]],
+   [[2,"0"],[3,"2"],[4,"3"]],
+   [[2,"0"],[3,"2"],[4,"2"]],
+   [[2,"0"],[3,"2"],[4,"3"]],
+   [[1,"1"],[3,"2"],[4,"3"]],
+   [[2,"0"],[3,"2"],[4,"3"]],
+   [[2,"0"],[3,"2"],[4,"2"]]
+  ],
+  note:"Ein repräsentativer Ausschnitt des wiederkehrenden Fingerpicking-Motivs. Die PDF zeigt im Intro weitere Taktwiederholungen und ein Hammer-on am Taktende."
+ },
+ wish:{
+  label:"Wish You Were Here · Intro-Motiv · ♩ = 60",
+  // Die wiederholten G-Griffanschläge sind als einzelne Ereignisse gesetzt.
+  events:[
+   [[4,"0"]],[[4,"2"]],[[3,"0"]],
+   [[0,"3"],[1,"3"],[2,"0"],[3,"2"],[4,"2"],[5,"3"]],
+   [[0,"3"],[1,"3"],[2,"0"],[3,"2"],[4,"2"],[5,"3"]],
+   [[0,"3"],[1,"3"],[2,"0"],[3,"2"],[4,"2"],[5,"3"]],
+   [[0,"3"],[1,"3"],[2,"0"],[3,"2"],[4,"2"],[5,"3"]],
+   [[0,"3"],[1,"3"],[2,"0"],[3,"2"],[4,"2"],[5,"3"]],
+   [[0,"3"],[1,"3"],[2,"0"],[3,"2"],[4,"2"],[5,"3"]],
+   [[2,"0"]],[[3,"2"]]
+  ],
+  note:"Der Intro-Ausschnitt zeigt den Auftakt mit Hammer-on und die wiederholten G-Griffanschläge. Die Vorlage markiert darunter „let ring“."
+ }
+};
+function drawTab(song){
+ const p=tabPatterns[song], ys=[22,42,62,82,102,122], left=34, step=song==="wish"?54:72;
+ const width=left+step*p.events.length+18;
+ let lines=ys.map(y=>'<line class="string" x1="'+left+'" y1="'+y+'" x2="'+(width-12)+'" y2="'+y+'"/>').join("");
+ let nums="";
+ p.events.forEach((event,i)=>event.forEach(([string,fret])=>{
+  const x=left+16+i*step, y=ys[string];
+  nums+='<rect x="'+(x-8)+'" y="'+(y-12)+'" width="16" height="24" rx="2" fill="#fffdf8"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#252821">'+fret+'</text>';
+ }));
+ const svg='<svg class="tab-svg" viewBox="0 0 '+width+' 146" role="img" aria-label="'+p.label+'"><text x="34" y="12" font-family="Arial,sans-serif" font-size="10" fill="#77796f">e  B  G  D  A  E</text>'+lines+'<line class="startbar" x1="24" y1="19" x2="24" y2="127"/><line class="startbar" x1="29" y1="19" x2="29" y2="127"/>'+nums+'</svg>';
+ return '<div class="tab-preview"><div class="tab-preview-label">'+p.label+'</div>'+svg+'<div class="tab-preview-label">'+p.note+'</div></div>';
 }
 let current="landslide";
 function render(){const s=songs[current];document.getElementById("artist").textContent=s.artist;document.getElementById("songtitle").textContent=s.title;document.getElementById("subtitle").textContent=s.subtitle;document.getElementById("metadata").innerHTML=s.meta.map(x=>'<span class="pill">'+x+'</span>').join("");
 document.getElementById("lyrics").innerHTML=s.sections.map(sec=>'<div class="section"><div class="sectionhead"><h2>'+sec[0]+'</h2></div>'+sec[1].map(line=>'<div class="songline"><div class="chordsline">'+(line[0]?line[0].split(" · ").map(c=>'<span>'+c+'</span>').join(""):"")+'</div><div class="lyric">'+line[1]+'</div></div>').join("")+'</div>').join("")+(s.links.length?'<div class="section"><h3>Aufnahmen</h3>'+s.links.map(l=>'<p><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a></p>').join("")+'</div>':"");
 document.getElementById("chordgrid").innerHTML=s.chords.map(c=>'<div class="chordcard"><strong>'+c+'</strong>'+drawChord(c)+'<div class="chordmeta">'+shapes[c].slice(0,6).map(v=>v<0?"x":v).join(" ")+'</div></div>').join("");
-document.getElementById("playingcontent").innerHTML=s.playing+drawTabStaff();document.getElementById("notesarea").value=localStorage.getItem("songbook-notes-"+current)||"";
+document.getElementById("playingcontent").innerHTML=s.playing+drawTab(current);document.getElementById("notesarea").value=localStorage.getItem("songbook-notes-"+current)||"";
 document.querySelectorAll(".songpick").forEach(b=>b.classList.toggle("active",b.dataset.song===current))}
 document.querySelectorAll(".songpick").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.song;document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.querySelector('[data-tab="song"]').classList.add("active");document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.getElementById("song").classList.add("active");document.body.classList.remove("singalong");render()}));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));document.body.classList.remove("singalong")}));
