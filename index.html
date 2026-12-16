@@ -75,7 +75,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 3.2</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 3.3</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -315,7 +315,7 @@ function render(){
  root.querySelectorAll("[data-open-song]").forEach(b=>b.addEventListener("click",()=>showSong(b.dataset.openSong)));
  root.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",showOverview));
  document.getElementById("backToOverview").addEventListener("click",showOverview);
- document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("active",selected);pane.removeAttribute("hidden");});}));
+ document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("active",selected);pane.removeAttribute("hidden");pane.style.setProperty("display",selected?"block":"none","important");});}));
  const viewToggle=document.getElementById("songViewToggle");
  if(viewToggle){
    const classic=document.getElementById("classicSongView");
