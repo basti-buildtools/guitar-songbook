@@ -22,7 +22,24 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .pane{display:none}.pane.active{display:block}
 .section{margin:25px 0}.section h2{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--warm);margin:0 0 13px}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 15px;overflow-x:auto;margin:10px 0 17px}
-.sheet pre{margin:0;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre; color:var(--ink)}
+.sheet pre{margin:0;font:var(--score-size,13px)/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre; color:var(--ink);width:max-content;min-width:100%}
+.sheet{scrollbar-width:thin;scrollbar-color:#c8c6ba transparent}
+.reading-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.reading-toggle,.text-size button{font:700 11px Arial,sans-serif;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 11px}
+.reading-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
+.text-size{display:flex;align-items:center;gap:5px}
+.text-size span{font:11px Arial,sans-serif;color:var(--muted);margin-right:3px}
+.text-size button{min-width:32px;padding:7px}
+body.reading-mode{--score-size:clamp(14px,1.75vw,17px)}
+body.reading-mode .shell{max-width:1080px}
+body.reading-mode .section-nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:9px 0;border-bottom:1px solid var(--line)}
+body.reading-mode .section-nav button{padding:8px 11px}
+body.reading-mode .section h2{margin-bottom:9px}
+body.reading-mode .sheet{padding:17px 18px}
+body.reading-mode .hint{display:none}
+body.reading-mode .background{margin-top:22px}
+@media(orientation:landscape) and (min-width:650px){body.reading-mode{--score-size:clamp(16px,2vw,20px)}body.reading-mode .shell{max-width:1200px;padding-left:3vw;padding-right:3vw}}
+
 .sheet-label{font:700 12px Arial,sans-serif;color:var(--accent);margin-bottom:8px}
 .hint{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:8px 0 13px}
 .chord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:17px 0}
@@ -44,7 +61,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.4</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.5</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs"></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -158,7 +175,7 @@ function chordSvg(shape){
 }
 function chordCards(chords){return '<div class="chord-grid">'+chords.map(c=>'<div class="chord-card"><strong>'+c[0]+'</strong>'+chordSvg(c[1])+'<small>'+c[1]+'</small></div>').join("")+'</div><p class="chord-note">Griffnotation von tiefer E- bis hoher e-Saite. Die Ziffern bezeichnen die gegriffenen Bünde.</p>'}
 function wishPanes(){return '<nav class="section-nav" aria-label="Songbereiche"><button class="active" data-pane="play">Songtext</button><button data-pane="chords">Akkorde</button><button data-pane="extras">Solo &amp; Extras</button></nav>'+
-'<section class="pane active" data-content="play"><section class="section"><h2>Intro</h2><p class="hint">Das Intro steht hier direkt zum gemeinsamen Einstieg bereit. Die Spielhinweise gehören zur jeweiligen Passage.</p><div class="sheet"><div class="sheet-label">Intro · Em7 / G · Em7 / A7sus4</div><pre>'+approvedIntro+'</pre></div></section><section class="section"><h2>Song · Akkorde über dem Text</h2><div class="sheet"><pre>'+approvedSong+'</pre></div></section></section>'+
+'<section class="pane active" data-content="play"><div class="reading-tools"><button class="reading-toggle" id="readingToggle" type="button" aria-pressed="false">Lesemodus einschalten</button><div class="text-size"><span>Schrift</span><button type="button" id="textSmaller" aria-label="Schrift verkleinern">−</button><button type="button" id="textLarger" aria-label="Schrift vergrößern">+</button></div></div><section class="section"><h2>Intro</h2><p class="hint">Das Intro steht hier direkt zum gemeinsamen Einstieg bereit. Die Spielhinweise gehören zur jeweiligen Passage.</p><div class="sheet"><div class="sheet-label">Intro · Em7 / G · Em7 / A7sus4</div><pre>'+approvedIntro+'</pre></div></section><section class="section"><h2>Song · Akkorde über dem Text</h2><div class="sheet"><pre>'+approvedSong+'</pre></div></section></section>'+
 '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songs.find(s=>s.id==="wish").chords)+'</section></section>'+
 '<section class="pane" data-content="extras"><section class="section"><h2>Solo · Tabulatur</h2><p class="hint">Die vier Abschnitte vollständig und in Originalreihenfolge. Die Tabulatur kann auf dem Smartphone seitlich gescrollt werden.</p><div class="sheet"><pre>'+approvedSolo+'</pre></div></section></section>'+
 '<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Band und Veröffentlichung</h3><p><strong>Pink Floyd</strong> veröffentlichten „Wish You Were Here“ im September 1975 auf dem gleichnamigen Album. Der Song steht auf der zweiten Albumseite.</p><h3>Entstehung</h3><p>David Gilmour entwickelte das markante Gitarrenmotiv auf einer kurz zuvor gekauften zwölfsaitigen Akustikgitarre. Roger Waters hörte es, bat ihn, es noch einmal zu spielen, und schrieb anschließend den Text. Gilmour erinnerte sich später daran, dass die Idee im Studio spontan entstand.</p><h3>Hintergrund und Bedeutung</h3><p>Das Album kreist um Abwesenheit und Entfremdung. Die Erinnerung an den früheren Bandkollegen Syd Barrett bildet einen wichtigen Hintergrund. Der Titelsong ist laut der offiziellen Banddarstellung zugleich ein Liebeslied im weiteren Sinn und lässt sich nicht auf eine einzige Bedeutung reduzieren. Auch Distanz und Entfremdung innerhalb der Band sowie die Musikindustrie gehören zum größeren Albumkontext.</p><h3>Eine Studio-Anekdote</h3><p>Das Radio-Knistern am Anfang wurde tatsächlich in Gilmours Auto vor den Abbey Road Studios aufgenommen. Er stellte das Radio ein und nahm die Geräusche des Sendersuchens mit einem Mikrofon auf. Die Gitarrenaufnahme wurde so gestaltet, als höre jemand die Gitarre aus dem Radio und spiele zu Hause dazu.</p><div class="source-list"><strong>Quellen zum Weiterlesen</strong><br><a href="https://www.pinkfloyd.com/albums/wish-you-were-here/" target="_blank" rel="noopener">Pink Floyd – offizielle Albumseite</a><br><a href="https://www.wshu.org/music/2025-10-08/a-conversation-with-david-gilmour" target="_blank" rel="noopener">NPR – Gespräch mit David Gilmour (2025)</a><br><a href="https://www.guitarworld.com/news/roger-waters-on-writing-pink-floyd-wish-you-were-here" target="_blank" rel="noopener">Guitar World – Roger Waters über die Entstehung</a></div></div></details></section>'}
@@ -168,6 +185,13 @@ function render(){
  root.innerHTML=songs.map((s,i)=>'<article class="song '+(i===0?"active":"")+'" id="song-'+s.id+'"><div class="artist">'+s.artist+'</div><h1>'+s.title+'</h1><div class="meta">'+s.meta.map(x=>'<span class="tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>').join("");
  nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{nav.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+b.dataset.song))}));
  document.querySelectorAll(".section-nav button").forEach(b=>b.addEventListener("click",()=>{const article=b.closest(".song");article.querySelectorAll(".section-nav button").forEach(x=>x.classList.toggle("active",x===b));article.querySelectorAll(".pane").forEach(x=>x.classList.toggle("active",x.dataset.content===b.dataset.pane))}));
+ const toggle=document.getElementById("readingToggle");
+ let scoreSize=14;
+ const applyScoreSize=()=>document.documentElement.style.setProperty("--score-size",scoreSize+"px");
+ toggle.addEventListener("click",()=>{const enabled=document.body.classList.toggle("reading-mode");toggle.setAttribute("aria-pressed",String(enabled));toggle.textContent=enabled?"Lesemodus ausschalten":"Lesemodus einschalten";});
+ document.getElementById("textSmaller").addEventListener("click",()=>{scoreSize=Math.max(11,scoreSize-1);applyScoreSize()});
+ document.getElementById("textLarger").addEventListener("click",()=>{scoreSize=Math.min(21,scoreSize+1);applyScoreSize()});
+ applyScoreSize();
 }
 render();
 </script></body></html>
