@@ -30,6 +30,9 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .lyric-word{display:inline-flex;flex-direction:column;vertical-align:bottom;white-space:pre}
 .lyric-chord{height:1.25em;line-height:1.15;display:block;font:700 .62em/1.15 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:left}
 .lyric-chord.empty{visibility:hidden}
+.lyric-chord[data-chord-id]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.lyric-chord.dragging{cursor:grabbing;position:relative;z-index:5;opacity:.82;transform:scale(1.12);background:var(--accent-soft);border-radius:3px;box-shadow:0 1px 5px #0002}
+.drag-hint{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
 .lyric-instrumental{font:600 14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
 .song-view-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
 .song-view-tools button{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 12px;font:700 11px Arial,sans-serif;color:var(--ink)}
@@ -59,7 +62,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.7</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.8</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs"></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -172,12 +175,17 @@ function chordSvg(shape){
  return out+'</svg>';
 }
 function chordCards(chords){return '<div class="chord-grid">'+chords.map(c=>'<div class="chord-card"><strong>'+c[0]+'</strong>'+chordSvg(c[1])+'<small>'+c[1]+'</small></div>').join("")+'</div><p class="chord-note">Griffnotation von tiefer E- bis hoher e-Saite. Die Ziffern bezeichnen die gegriffenen Bünde.</p>'}
-function lyricLine(parts){return '<p class="lyric-line">'+parts.map(([chord,word])=>'<span class="lyric-word"><span class="lyric-chord '+(chord?'':'empty')+'">'+(chord||'—')+'</span>'+word+'</span>').join(' ')+'</p>'}
+let lyricWordCounter=0, lyricChordCounter=0;
+function lyricLine(parts){return '<p class="lyric-line">'+parts.map(([chord,word])=>{
+ const wordId='w'+(lyricWordCounter++);
+ const chordId=chord?' data-chord-id="c'+(lyricChordCounter++)+'"':'';
+ return '<span class="lyric-word" data-word-id="'+wordId+'"><span class="lyric-chord '+(chord?'':'empty')+'"'+chordId+'>'+(chord||'—')+'</span>'+word+'</span>';
+ }).join(' ')+'</p>'}
 function verse(label,lines){return '<div class="lyric-card"><div class="verse-label">'+label+'</div>'+lines.map(lyricLine).join('')+'</div>'}
 function instrumental(text){return '<div class="lyric-card lyric-instrumental">'+text+'</div>'}
 function wishPanes(){return '<nav class="section-nav" aria-label="Songbereiche"><button class="active" data-pane="play">Songtext</button><button data-pane="chords">Akkorde</button><button data-pane="extras">Solo &amp; Extras</button></nav>'+
 '<section class="pane active" data-content="play"><section class="section"><h2>Intro</h2><p class="hint">Intro · Em7 / G · Em7 / A7sus4</p><div class="sheet"><pre>'+approvedIntro+'</pre></div></section>'+
-'<section class="section"><h2>Songtext</h2><div class="song-view-tools"><button type="button" id="songViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button><span>Standardansicht · Version 1.4</span></div><div id="classicSongView" class="classic-song-view"><div class="sheet"><pre>'+approvedSong+'</pre></div></div><div id="responsiveSongView" class="responsive-song-view" hidden><div class="lyric-card"><p class="hint">Strum: G · 320033</p><p class="hint">Repeat intro but play (3) both times for 1st line.</p></div>'+
+'<section class="section"><h2>Songtext</h2><div class="song-view-tools"><button type="button" id="songViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button><span>Standardansicht · Version 1.4</span></div><div id="classicSongView" class="classic-song-view"><div class="sheet"><pre>'+approvedSong+'</pre></div></div><div id="responsiveSongView" class="responsive-song-view" hidden><p class="drag-hint">Tipp einen Akkord an und ziehe ihn auf das Wort, über dem er stehen soll. Die Position wird nur auf diesem Gerät gespeichert.</p><div class="lyric-card"><p class="hint">Strum: G · 320033</p><p class="hint">Repeat intro but play (3) both times for 1st line.</p></div>'+
 verse('Verse 1',[
 [['C','So,'],['','so'],['','you'],['','think'],['','you'],['','can'],['D/F#','tell,']],
 [['','Heaven'],['','from'],['Am/E','Hell?'],['','Blue'],['','skies'],['','from'],['G','pain?']],
@@ -200,6 +208,73 @@ verse('Verse 3',[
 '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songs.find(s=>s.id==="wish").chords)+'</section></section>'+
 '<section class="pane" data-content="extras"><section class="section"><h2>Solo · Tabulatur</h2><p class="hint">Die vier Abschnitte vollständig und in Originalreihenfolge. Die Tabulatur kann auf dem Smartphone seitlich gescrollt werden.</p><div class="sheet"><pre>'+approvedSolo+'</pre></div></section></section>'+
 '<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Band und Veröffentlichung</h3><p><strong>Pink Floyd</strong> veröffentlichten „Wish You Were Here“ im September 1975 auf dem gleichnamigen Album. Der Song steht auf der zweiten Albumseite.</p><h3>Entstehung</h3><p>David Gilmour entwickelte das markante Gitarrenmotiv auf einer kurz zuvor gekauften zwölfsaitigen Akustikgitarre. Roger Waters hörte es, bat ihn, es noch einmal zu spielen, und schrieb anschließend den Text. Gilmour erinnerte sich später daran, dass die Idee im Studio spontan entstand.</p><h3>Hintergrund und Bedeutung</h3><p>Das Album kreist um Abwesenheit und Entfremdung. Die Erinnerung an den früheren Bandkollegen Syd Barrett bildet einen wichtigen Hintergrund. Der Titelsong ist laut der offiziellen Banddarstellung zugleich ein Liebeslied im weiteren Sinn und lässt sich nicht auf eine einzige Bedeutung reduzieren. Auch Distanz und Entfremdung innerhalb der Band sowie die Musikindustrie gehören zum größeren Albumkontext.</p><h3>Eine Studio-Anekdote</h3><p>Das Radio-Knistern am Anfang wurde tatsächlich in Gilmours Auto vor den Abbey Road Studios aufgenommen. Er stellte das Radio ein und nahm die Geräusche des Sendersuchens mit einem Mikrofon auf. Die Gitarrenaufnahme wurde so gestaltet, als höre jemand die Gitarre aus dem Radio und spiele zu Hause dazu.</p><div class="source-list"><strong>Quellen zum Weiterlesen</strong><br><a href="https://www.pinkfloyd.com/albums/wish-you-were-here/" target="_blank" rel="noopener">Pink Floyd – offizielle Albumseite</a><br><a href="https://www.wshu.org/music/2025-10-08/a-conversation-with-david-gilmour" target="_blank" rel="noopener">NPR – Gespräch mit David Gilmour (2025)</a><br><a href="https://www.guitarworld.com/news/roger-waters-on-writing-pink-floyd-wish-you-were-here" target="_blank" rel="noopener">Guitar World – Roger Waters über die Entstehung</a></div></div></details></section>'}
+function enableChordDragging(){
+ const view=document.getElementById("responsiveSongView");
+ if(!view)return;
+ const storageKey="guitar-songbook-wish-chord-positions-v1";
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){}
+ Object.entries(saved).forEach(([chordId,wordId])=>{
+   const chord=view.querySelector('[data-chord-id="'+chordId+'"]');
+   const target=view.querySelector('[data-word-id="'+wordId+'"]');
+   if(chord&&target&&chord.parentElement!==target){
+     const empty=target.querySelector('.lyric-chord.empty');
+     if(empty)empty.remove();
+     chord.parentElement.querySelector('.lyric-chord.empty')?.remove();
+     chord.parentElement.appendChild(document.createElement('span'));
+     chord.parentElement.lastElementChild.className='lyric-chord empty';
+     chord.parentElement.lastElementChild.textContent='—';
+     target.appendChild(chord);
+   }
+ });
+ function save(){
+   const positions={};
+   view.querySelectorAll('.lyric-chord[data-chord-id]').forEach(chord=>{
+     const word=chord.closest('.lyric-word');
+     if(word)positions[chord.dataset.chordId]=word.dataset.wordId;
+   });
+   try{localStorage.setItem(storageKey,JSON.stringify(positions))}catch(e){}
+ }
+ view.querySelectorAll('.lyric-chord[data-chord-id]').forEach(chord=>{
+   let startX=0,startY=0,moved=false,origin=null;
+   chord.addEventListener('pointerdown',e=>{
+     e.preventDefault();startX=e.clientX;startY=e.clientY;moved=false;origin=chord.parentElement;
+     chord.classList.add('dragging');chord.setPointerCapture(e.pointerId);
+   });
+   chord.addEventListener('pointermove',e=>{
+     if(!chord.classList.contains('dragging'))return;
+     const dx=e.clientX-startX,dy=e.clientY-startY;
+     if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+     chord.style.transform='translate('+dx+'px,'+dy+'px) scale(1.12)';
+   });
+   const finish=e=>{
+     if(!chord.classList.contains('dragging'))return;
+     chord.classList.remove('dragging');chord.style.transform='';
+     if(moved){
+       const under=document.elementFromPoint(e.clientX,e.clientY);
+       const target=under&&under.closest('.lyric-word');
+       if(target&&view.contains(target)&&target!==origin){
+         const displaced=target.querySelector('.lyric-chord[data-chord-id]');
+         const empty=target.querySelector('.lyric-chord.empty');
+         if(empty)empty.remove();
+         if(displaced){
+           const sourceEmpty=origin.querySelector('.lyric-chord.empty');
+           if(sourceEmpty)sourceEmpty.remove();
+           origin.appendChild(displaced);
+         }else{
+           const placeholder=document.createElement('span');
+           placeholder.className='lyric-chord empty';placeholder.textContent='—';
+           origin.appendChild(placeholder);
+         }
+         target.appendChild(chord);
+         save();
+       }
+     }
+   };
+   chord.addEventListener('pointerup',finish);
+   chord.addEventListener('pointercancel',finish);
+ });
+}
 function render(){
  const nav=document.getElementById("songNav"),root=document.getElementById("songs");
  nav.innerHTML=songs.map((s,i)=>'<button data-song="'+s.id+'" class="'+(i===0?"active":"")+'">'+s.title+'</button>').join("");
@@ -220,4 +295,5 @@ function render(){
  }
 }
 render();
+enableChordDragging();
 </script></body></html>
