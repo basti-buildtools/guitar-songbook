@@ -30,7 +30,17 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .text-size{display:flex;align-items:center;gap:5px}
 .text-size span{font:11px Arial,sans-serif;color:var(--muted);margin-right:3px}
 .text-size button{min-width:32px;padding:7px}
-body.reading-mode{--score-size:clamp(14px,1.75vw,17px)}
+body.reading-mode{--score-size:16px}
+body.reading-mode .sheet pre{font-size:var(--score-size)!important;line-height:1.8}
+body.reading-mode .sheet{padding:20px 18px;margin:14px 0 22px}
+body.reading-mode .section{margin:18px 0 30px}
+body.reading-mode .section h2{font-size:12px}
+body.reading-mode .reading-tools{padding:9px 0 14px}
+body.reading-mode .reading-toggle{background:var(--accent);border-color:var(--accent);color:white}
+body.reading-mode .song-nav{display:none}
+body.reading-mode header{padding-bottom:8px}
+body.reading-mode h1{font-size:clamp(30px,5vw,42px);margin:12px 0}
+body.reading-mode .artist,body.reading-mode .meta{display:none}
 body.reading-mode .shell{max-width:1080px}
 body.reading-mode .section-nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:9px 0;border-bottom:1px solid var(--line)}
 body.reading-mode .section-nav button{padding:8px 11px}
@@ -38,7 +48,9 @@ body.reading-mode .section h2{margin-bottom:9px}
 body.reading-mode .sheet{padding:17px 18px}
 body.reading-mode .hint{display:none}
 body.reading-mode .background{margin-top:22px}
-@media(orientation:landscape) and (min-width:650px){body.reading-mode{--score-size:clamp(16px,2vw,20px)}body.reading-mode .shell{max-width:1200px;padding-left:3vw;padding-right:3vw}}
+@media(orientation:landscape) and (min-width:650px){body.reading-mode{--score-size:19px}body.reading-mode .shell{max-width:1200px;padding-left:3vw;padding-right:3vw}}
+@media(max-width:600px){body.reading-mode{--score-size:16px}body.reading-mode .shell{padding:12px 10px 28px}body.reading-mode .sheet{padding:16px 12px}body.reading-mode .sheet pre{line-height:1.85}}
+@media(max-width:600px) and (orientation:landscape){body.reading-mode{--score-size:18px}body.reading-mode .shell{padding:8px 12px 20px}body.reading-mode .sheet{padding:12px 14px}}
 
 .sheet-label{font:700 12px Arial,sans-serif;color:var(--accent);margin-bottom:8px}
 .hint{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:8px 0 13px}
@@ -186,11 +198,11 @@ function render(){
  nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{nav.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+b.dataset.song))}));
  document.querySelectorAll(".section-nav button").forEach(b=>b.addEventListener("click",()=>{const article=b.closest(".song");article.querySelectorAll(".section-nav button").forEach(x=>x.classList.toggle("active",x===b));article.querySelectorAll(".pane").forEach(x=>x.classList.toggle("active",x.dataset.content===b.dataset.pane))}));
  const toggle=document.getElementById("readingToggle");
- let scoreSize=14;
- const applyScoreSize=()=>document.documentElement.style.setProperty("--score-size",scoreSize+"px");
+ let scoreSize=16;
+ const applyScoreSize=()=>document.body.style.setProperty("--score-size",scoreSize+"px");
  toggle.addEventListener("click",()=>{const enabled=document.body.classList.toggle("reading-mode");toggle.setAttribute("aria-pressed",String(enabled));toggle.textContent=enabled?"Lesemodus ausschalten":"Lesemodus einschalten";});
- document.getElementById("textSmaller").addEventListener("click",()=>{scoreSize=Math.max(11,scoreSize-1);applyScoreSize()});
- document.getElementById("textLarger").addEventListener("click",()=>{scoreSize=Math.min(21,scoreSize+1);applyScoreSize()});
+ document.getElementById("textSmaller").addEventListener("click",()=>{scoreSize=Math.max(12,scoreSize-1);applyScoreSize()});
+ document.getElementById("textLarger").addEventListener("click",()=>{scoreSize=Math.min(24,scoreSize+1);applyScoreSize()});
  applyScoreSize();
 }
 render();
