@@ -196,7 +196,7 @@ function lyricLine(parts){return '<p class="lyric-line">'+parts.map(([chord,word
  }).join(' ')+'</p>'}
 function verse(label,lines){return '<div class="lyric-card"><div class="verse-label">'+label+'</div>'+lines.map(lyricLine).join('')+'</div>'}
 function instrumental(text){return '<div class="lyric-card lyric-instrumental">'+text+'</div>'}
-function wishPanes(){return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="chords">Akkorde</button><button type="button" data-pane="extras">Solo &amp; Extras</button></nav>'+
+function wishPanes(){return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="chords">Akkorde</button><button type="button" data-pane="extras">Solo &amp; Extras</button></nav><aside id="tabDiagnostics" hidden style="margin:12px 0;padding:14px;border:1px solid #b9785b;border-radius:6px;background:#fffdf7;font:12px/1.6 Arial,sans-serif;color:#292c29"><strong>Diagnose der Song-Reiter</strong><div id="tabDiagnosticResults">Wähle „Akkorde“ oder „Solo & Extras“.</div></aside>'+
 '<section class="pane active" data-content="play"><section class="section"><h2>Intro</h2><p class="hint">Intro · Em7 / G · Em7 / A7sus4</p><div class="sheet"><pre>'+approvedIntro+'</pre></div></section>'+
 '<section class="section"><h2>Songtext</h2><div class="song-view-tools"><button type="button" id="songViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button><span>Standardansicht · Version 1.4</span></div><div id="classicSongView" class="classic-song-view"><div class="sheet"><pre>'+approvedSong+'</pre></div></div><div id="responsiveSongView" class="responsive-song-view" hidden><p class="drag-hint">Tipp einen Akkord an und ziehe ihn auf das Wort, über dem er stehen soll. Die Position wird nur auf diesem Gerät gespeichert.</p><div class="lyric-card"><p class="hint">Strum: G · 320033</p><p class="hint">Repeat intro but play (3) both times for 1st line.</p></div>'+
 verse('Verse 1',[
@@ -315,7 +315,32 @@ function render(){
  root.querySelectorAll("[data-open-song]").forEach(b=>b.addEventListener("click",()=>showSong(b.dataset.openSong)));
  root.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",showOverview));
  document.getElementById("backToOverview").addEventListener("click",showOverview);
- document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("active",selected);pane.removeAttribute("hidden");pane.style.setProperty("display",selected?"block":"none","important");});}));
+ function diagnosePane(article,target){
+ const pane=article.querySelector('.pane[data-content="'+target+'"]');
+ const panel=article.querySelector('#tabDiagnostics');
+ const output=article.querySelector('#tabDiagnosticResults');
+ if(!pane||!panel||!output)return;
+ const cards=pane.querySelectorAll('.chord-card');
+ const svgs=pane.querySelectorAll('.chord-card svg');
+ const grid=pane.querySelector('.chord-grid');
+ const style=getComputedStyle(pane);
+ const rect=pane.getBoundingClientRect();
+ const rows=[
+ ['Zielbereich gefunden',!!pane],
+ ['Inhalt im HTML',pane.innerHTML.length+' Zeichen'],
+ ['Akkordkarten',cards.length],
+ ['SVG-Griffbilder',svgs.length],
+ ['Grid vorhanden',!!grid],
+ ['CSS display',style.display],
+ ['CSS visibility',style.visibility],
+ ['CSS opacity',style.opacity],
+ ['Höhe des Bereichs',Math.round(rect.height)+' px'],
+ ['Aktive Klasse',pane.classList.contains('active')?'ja':'nein']
+ ];
+ output.innerHTML='<p><strong>Geprüft: '+(target==='chords'?'Akkorde':'Solo & Extras')+'</strong></p><table style="border-collapse:collapse;width:100%">'+rows.map(([k,v])=>'<tr><td style="padding:3px 8px 3px 0;border-bottom:1px solid #ddd">'+k+'</td><td style="padding:3px 0;border-bottom:1px solid #ddd"><strong>'+v+'</strong></td></tr>').join('')+'</table><p style="margin:8px 0 0;color:#6b6b60">Bitte Screenshot dieser Diagnose senden. Es wurden keine Songdaten verändert.</p>';
+ panel.hidden=false;
+}
+document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("active",selected);pane.removeAttribute("hidden");pane.style.setProperty("display",selected?"block":"none","important");});if(target==="chords"||target==="extras")diagnosePane(article,target);else article.querySelector("#tabDiagnostics").hidden=true;}));
  const viewToggle=document.getElementById("songViewToggle");
  if(viewToggle){
    const classic=document.getElementById("classicSongView");
