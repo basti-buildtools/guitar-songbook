@@ -1,15 +1,173 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f1e9"><title>Guitar Songbook</title><style>
-:root{--paper:#f3f1e9;--ink:#292c29;--muted:#777a70;--line:#dedbd0;--accent:#667c68;--accent-soft:#e4e9df;--warm:#c17b5b;--card:#faf9f4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}.shell{max-width:860px;margin:auto;padding:25px 22px 54px}header{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line)}.brand{font:700 12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}.brand b{color:var(--accent)}.version{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}h1{font-size:clamp(36px,7vw,54px);line-height:1.04;margin:17px 0 5px;font-weight:400;letter-spacing:-.035em}.artist{font:700 11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}.nav{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0 28px}.nav button{font:700 12px Arial,sans-serif;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 13px}.nav button.active{background:var(--accent);border-color:var(--accent);color:white}.song{display:none}.song.active{display:block}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 20px}.tag{font:10px Arial,sans-serif;color:#526753;background:var(--accent-soft);padding:5px 9px;border-radius:20px}.section{margin:27px 0}.section h2{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--warm);margin:0 0 14px}.chordbox{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 22px}.chord{background:var(--card);border:1px solid var(--line);border-bottom:2px solid #c9c7bc;border-radius:4px;padding:7px 11px;min-width:48px;text-align:center}.chord strong{font:700 14px Arial,sans-serif;color:var(--accent)}.chord small{display:block;font:10px Arial,sans-serif;color:var(--muted);margin-top:3px}.verse-line{margin:0 0 19px}.chordline{position:relative;height:29px;font:700 12px Arial,sans-serif;color:var(--accent);white-space:nowrap}.chordline span{position:absolute;transform:translateX(-2px);background:var(--accent-soft);padding:3px 6px;border-radius:4px;line-height:1.3}.lyric{font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.tabcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 15px;margin:12px 0 18px;overflow-x:auto}.tabtitle{font:700 13px Arial,sans-serif;color:var(--accent);margin-bottom:8px}.tab{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}.tabnote,.hint{font:11px Arial,sans-serif;color:var(--muted);margin-top:7px}.footer{border-top:1px solid var(--line);padding-top:12px;margin-top:38px;display:flex;justify-content:space-between;color:var(--muted);font:10px Arial,sans-serif}
-@media(max-width:600px){.shell{padding:18px 15px 40px}.lyric{font-size:13px}.chordline{height:27px}.tab{font-size:11px}}
-@media print{.nav,.footer{display:none}.song{display:block!important;page-break-after:always}}
-</style></head><body><div class="shell"><header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.3</div></header><nav class="nav" id="nav"></nav><main id="songs"></main><div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div><script>
-const data=[
-{id:"landslide",artist:"Fleetwood Mac · 1975",title:"Landslide",meta:["Capo 3","Standardstimmung"],chords:[["C","x32010"],["G/B","x20033"],["Am7","x02010"],["G","320003"],["D/F#","200232"],["Em7","022033"]],sections:[["Intro",'<div class="hint">Picking-Motiv · ♩ = 74</div>'],["Verse 1",'<div class="hint">Songtext und Picking-Motiv.</div>']]},
-{id:"wish",artist:"Pink Floyd · 1975",title:"Wish You Were Here",meta:["Standardstimmung · E A D G B E","Tonart: Em"],chords:[["Em7","022033"],["G","320003"],["A7sus4","x02030"],["C","x32010"],["D/F#","200232"],["Am/E","002210"],["Am","x02210"],["D","xx0232"]],sections:[
-["Intro",'<div class="tabcard"><div class="tabtitle">Em7 · Picking figure</div><div class="tab">e|----------------------3-3----------------\nB|----------------------3-3----------------\nG|----------------------0-0--------0-------\nD|-------------0---2----2-2---2----0-------\nA|-------0h2--------------------------2---0-\nE|--(3)------------------------------------</div><div class="tabnote">Tiefe E-Saite (3) beim ersten Durchlauf spielen, beim zweiten auslassen.</div></div><div class="tabcard"><div class="tabtitle">G · anschließend 2×</div><div class="tab">e|-----3-3-------------|\nB|-----3-3-------------|\nG|-----0-0-------------|\nD|0----0-0-------------|  ×2\nA|-----2-2-------------|\nE|-----3-3-------------|</div></div>'],
-["Verse 1",'<div class="verse-line"><div class="chordline"><span style="left:0%">C</span><span style="left:84%">D/F#</span></div><div class="lyric">So, so you think you can tell,</div></div><div class="verse-line"><div class="chordline"><span style="left:38%">Am/E</span></div><div class="lyric">Heaven from Hell? Blue skies from</div></div><div class="verse-line"><div class="chordline"><span style="left:0%">G</span></div><div class="lyric">pain?</div></div><div class="verse-line"><div class="chordline"><span style="left:58%">D/F#</span></div><div class="lyric">Can you tell a green field from a</div></div><div class="verse-line"><div class="chordline"><span style="left:30%">C</span></div><div class="lyric">cold steel rail? A smile from a</div></div><div class="verse-line"><div class="chordline"><span style="left:0%">Am</span></div><div class="lyric">veil?</div></div><div class="verse-line"><div class="chordline"><span style="left:70%">G</span></div><div class="lyric">Do you think you can tell?</div></div>']]},
-{id:"lithium",artist:"Nirvana · 1991",title:"Lithium",meta:["Akkordfolge aus deiner Vorlage"],chords:[["D","xx0232"],["F#m","244222"],["Bm","x24432"],["G","320003"],["Bb","x13331"],["C","x32010"],["A","x02220"]],sections:[["Intro",'<div class="hint">D – F#m – Bm – G · Bb – C – A – C</div>'],["Verse 1",'<div class="hint">Akkordfolge aus deiner Vorlage.</div>'],["Chorus",'<div class="hint">D – F#m – Bm – G – Bb – C – A – C</div>'],["Bridge",'<div class="hint">G – Bb im Wechsel</div>']]}
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f1e9">
+<title>Guitar Songbook</title>
+<style>
+:root{--paper:#f3f1e9;--ink:#292c29;--muted:#777a70;--line:#dedbd0;--accent:#667c68;--accent-soft:#e4e9df;--warm:#b9785b;--card:#faf9f4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
+.shell{max-width:900px;margin:auto;padding:24px 22px 54px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.brand{font:700 12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}.brand b{color:var(--accent)}
+.version{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}
+h1{font-size:clamp(36px,7vw,54px);line-height:1.04;margin:17px 0 5px;font-weight:400;letter-spacing:-.035em}
+.artist{font:700 11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.song-nav,.section-nav{display:flex;gap:7px;flex-wrap:wrap}.song-nav{margin:22px 0 27px}
+button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,sans-serif;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 13px}
+.song-nav button.active,.section-nav button.active{background:var(--accent);border-color:var(--accent);color:white}
+.song{display:none}.song.active{display:block}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}
+.tag{font:10px Arial,sans-serif;color:#526753;background:var(--accent-soft);padding:5px 9px;border-radius:20px}
+.section-nav{margin:20px 0 23px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.pane{display:none}.pane.active{display:block}
+.section{margin:25px 0}.section h2{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--warm);margin:0 0 13px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 15px;overflow-x:auto;margin:10px 0 17px}
+.sheet pre{margin:0;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre; color:var(--ink)}
+.sheet-label{font:700 12px Arial,sans-serif;color:var(--accent);margin-bottom:8px}
+.hint{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:8px 0 13px}
+.chord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:17px 0}
+.chord-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 8px;text-align:center}
+.chord-card strong{display:block;font:700 15px Arial,sans-serif;color:var(--accent);margin-bottom:5px}
+.chord-card svg{display:block;width:100%;max-width:105px;height:104px;margin:0 auto}
+.chord-card small{display:block;font:11px ui-monospace,monospace;color:var(--muted);margin-top:4px}
+.chord-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:15px}
+.background{border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
+details{background:rgba(250,249,244,.65);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+summary{cursor:pointer;list-style:none;font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:right;font-size:15px}details[open] summary:after{content:"−"}
+.story{padding-top:13px;font-size:14px;line-height:1.65}.story h3{font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin:15px 0 5px}
+.story p{margin:5px 0 11px}.story a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.source-list{font:11px/1.6 Arial,sans-serif;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.footer{border-top:1px solid var(--line);padding-top:12px;margin-top:38px;display:flex;justify-content:space-between;color:var(--muted);font:10px Arial,sans-serif}
+@media(max-width:600px){.shell{padding:18px 14px 40px}.sheet pre{font-size:11px}.section-nav{gap:5px}.section-nav button{padding:9px 10px}.chord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.song-nav,.section-nav,.footer{display:none}.song,.pane{display:block!important}}
+</style>
+</head>
+<body><div class="shell">
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.4</div></header>
+<nav class="song-nav" id="songNav" aria-label="Songs"></nav><main id="songs"></main>
+<div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
+<script>
+const approvedIntro = `                      Em7                G
+e|------------------3-3----------------3-3---------|
+B|------------------3-3----------------3-3---------|
+G|------------------0-0------0---------0-0---------|
+D|---------0--2-----2-2---2-----2--0---0-0---------| x2
+A|-----0h2-----------------------------2-2---------|
+E|-(3)---------------------------------3-3---------|
+
+  (omit 1st time)
+                      Em7               A7sus4
+e|------------------3-3----------------3-3---------|
+B|------------------3-3----------------3-3---------|
+G|------------------0-0----------------0-0---------|
+D|---------0--2-----2-2--2--0----------2-2---------| x2
+A|-----0h2---------------------2--0----0-0---------|
+E|-(3)--------------------------------------------|
+
+  (omit 2nd time)`;
+const approvedSong = `Strum  G  320033
+Repeat intro but play (3) both times for 1st line.
+
+[Verse 1]
+C                           D/F#
+So, so you think you can tell,
+              Am/E                   G
+Heaven from Hell? Blue skies from pain?
+                      D/F#                    C                     Am
+Can you tell a green field from a cold steel rail? A smile from a veil?
+                       G
+Do you think you can tell?
+
+[Verse 2]
+                        C                   D/F#
+Did they get you to trade your heroes for ghosts?
+                  Am/E                  G                            D/F#
+Hot ashes for trees? Hot air for a cool breeze? Cold comfort for change?
+              C                           Am                       G
+Did you exchange a walk on part in the war for a lead role in a cage?
+
+[Instrumental]
+Em7  G  Em7  G  Em7  A7sus4  Em7  A7sus4  G
+
+[Verse 3]
+C                                  D/F#
+How I wish, how I wish you were here.
+             Am/E                                   G
+We're just two lost souls swimming in a fish bowl, year after year.
+D/F#                                 C
+Running over the same old ground. What have we found?
+              Am                    G
+The same old fears. Wish you were here!
+
+[Instrumental]
+Em7  G  Em7  G  Em7  A7sus4  Em7  A7sus4  G
+G
+
+Em7  G  Em7  G  Em7  A7sus4  Em7  A7sus4  G
+G  (fade out)`;
+const approvedSolo = `e|------------------------------------------------------------------------|
+B|----------3------5-------3----------------------------------------------|
+G|---2/4---------------4----------4p2p0-----------------------------------|
+D|---------------------------------------0---------------0-0--------------|
+A|----------------------------------------------------/2------------------|
+E|------------------------------------------------------------------------|
+
+e|--3/5-----5\\3-----------------------------------------------|
+B|--3/5-----5\\3-------3/5-----5\\3----------3/5-----5\\3--------|
+G|--------------------2/4-----4\\2p0--------2/4-----4\\2p0---0--|
+D|------------------------------------------------------------|
+A|------------------------------------------------------------|
+E|------------------------------------------------------------|
+
+e|--------------------------------------------------------------------------|
+B|-----------3---5-------pbr5p3-----3-------------3--5----------------------|
+G|---2/4-------4------------------4---2------4b------------4b--2------------|
+D|--------------------------------------------------------------------------|
+A|--------------------------------------------------------------------------|
+E|--------------------------------------------------------------------------|
+
+e|-----------------------------------------------------------------------|
+B|-----------3---5-------5b--r(5)--3---5---------------------------------|
+G|----2/4------4----------------------------2------4b---r(4)----2--------|
+D|-----------------------------------------------------------------------|
+A|-----------------------------------------------------------------------|
+E|-----------------------------------------------------------------------|
+(Then return to G...)
+
+*****************************
+/   Slide up
+\\   Slide down
+p   Pull off
+b   Bend
+r   Release
+pbr Pre-bend & release
+*****************************`;
+const songs = [
+{id:"landslide",artist:"Fleetwood Mac · 1975",title:"Landslide",meta:["Capo 3","Standardstimmung"],chords:[["C","x32010"],["G/B","x20033"],["Am7","x02010"],["G","320003"],["D/F#","200232"],["Em7","022033"]],html:'<section class="section"><h2>Song</h2><p class="hint">Die bisherige Songseite bleibt erhalten. Inhalte können später gemeinsam überarbeitet werden.</p><div class="sheet"><pre>Intro · Picking-Motiv\n\nVerse 1\nSongtext und Picking-Motiv.</pre></div></section>'},
+{id:"wish",artist:"Pink Floyd · 1975",title:"Wish You Were Here",meta:["Standardstimmung · E A D G B E","Album: Wish You Were Here"],chords:[["Em7","022033"],["G","320033"],["A7sus4","x02030"],["C","x32010"],["D/F#","200232"],["Am/E","002210"],["Am","x02210"]]},
+{id:"lithium",artist:"Nirvana · 1991",title:"Lithium",meta:["Akkordfolge aus deiner Vorlage"],chords:[["D","xx0232"],["F#m","244222"],["Bm","x24432"],["G","320003"],["Bb","x13331"],["C","x32010"],["A","x02220"]],html:'<section class="section"><h2>Song</h2><div class="hint">Die bisherige Songseite bleibt erhalten.</div><div class="sheet"><pre>Intro\nD – F#m – Bm – G · Bb – C – A – C\n\nVerse 1\nAkkordfolge aus deiner Vorlage.\n\nChorus\nD – F#m – Bm – G – Bb – C – A – C\n\nBridge\nG – Bb im Wechsel</pre></div></section>'}
 ];
-function render(){const nav=document.getElementById("nav"),root=document.getElementById("songs");nav.innerHTML=data.map((s,i)=>'<button data-id="'+s.id+'" class="'+(i===0?'active':'')+'">'+s.title+'</button>').join("");root.innerHTML=data.map((s,i)=>'<article class="song '+(i===0?'active':'')+'" id="song-'+s.id+'"><div class="artist">'+s.artist+'</div><h1>'+s.title+'</h1><div class="meta">'+s.meta.map(x=>'<span class="tag">'+x+'</span>').join("")+'</div><div class="chordbox">'+s.chords.map(c=>'<div class="chord"><strong>'+c[0]+'</strong><small>'+c[1]+'</small></div>').join("")+'</div>'+s.sections.map(sec=>'<section class="section"><h2>'+sec[0]+'</h2>'+sec[1]+'</section>').join("")+'</article>').join("");nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{nav.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+b.dataset.id))}))}render();
+function chordSvg(shape){
+ const strings=shape.split(""); const x0=20,x1=86,y0=15,dy=14,dx=13.2;
+ let out='<svg viewBox="0 0 106 100" role="img" aria-label="Akkordgriffbild '+shape+'">';
+ for(let i=0;i<6;i++){let x=x0+i*dx;out+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="y0+56" stroke="#777a70" stroke-width="1"/>'}
+ for(let f=0;f<=4;f++){let y=y0+f*dy;out+='<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#777a70" stroke-width="'+(f===0?2:1)+'"/>'}
+ for(let i=0;i<6;i++){let v=strings[i],x=x0+i*dx;if(v==="x")out+='<text x="'+x+'" y="9" text-anchor="middle" font-size="9" fill="#b9785b">×</text>';else if(v==="0")out+='<circle cx="'+x+'" cy="8" r="3" fill="none" stroke="#667c68" stroke-width="1.3"/>';else if(/[1-4]/.test(v))out+='<circle cx="'+x+'" cy="'+(y0+(Number(v)-.5)*dy)+'" r="4.1" fill="#667c68"/>'}
+ return out+'</svg>';
+}
+function chordCards(chords){return '<div class="chord-grid">'+chords.map(c=>'<div class="chord-card"><strong>'+c[0]+'</strong>'+chordSvg(c[1])+'<small>'+c[1]+'</small></div>').join("")+'</div><p class="chord-note">Griffnotation von tiefer E- bis hoher e-Saite. Die Ziffern bezeichnen die gegriffenen Bünde.</p>'}
+function wishPanes(){return '<nav class="section-nav" aria-label="Songbereiche"><button class="active" data-pane="play">Songtext</button><button data-pane="chords">Akkorde</button><button data-pane="extras">Solo &amp; Extras</button></nav>'+
+'<section class="pane active" data-content="play"><section class="section"><h2>Intro</h2><p class="hint">Das Intro steht hier direkt zum gemeinsamen Einstieg bereit. Die Spielhinweise gehören zur jeweiligen Passage.</p><div class="sheet"><div class="sheet-label">Intro · Em7 / G · Em7 / A7sus4</div><pre>'+approvedIntro+'</pre></div></section><section class="section"><h2>Song · Akkorde über dem Text</h2><div class="sheet"><pre>'+approvedSong+'</pre></div></section></section>'+
+'<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songs.find(s=>s.id==="wish").chords)+'</section></section>'+
+'<section class="pane" data-content="extras"><section class="section"><h2>Solo · Tabulatur</h2><p class="hint">Die vier Abschnitte vollständig und in Originalreihenfolge. Die Tabulatur kann auf dem Smartphone seitlich gescrollt werden.</p><div class="sheet"><pre>'+approvedSolo+'</pre></div></section></section>'+
+'<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Band und Veröffentlichung</h3><p><strong>Pink Floyd</strong> veröffentlichten „Wish You Were Here“ im September 1975 auf dem gleichnamigen Album. Der Song steht auf der zweiten Albumseite.</p><h3>Entstehung</h3><p>David Gilmour entwickelte das markante Gitarrenmotiv auf einer kurz zuvor gekauften zwölfsaitigen Akustikgitarre. Roger Waters hörte es, bat ihn, es noch einmal zu spielen, und schrieb anschließend den Text. Gilmour erinnerte sich später daran, dass die Idee im Studio spontan entstand.</p><h3>Hintergrund und Bedeutung</h3><p>Das Album kreist um Abwesenheit und Entfremdung. Die Erinnerung an den früheren Bandkollegen Syd Barrett bildet einen wichtigen Hintergrund. Der Titelsong ist laut der offiziellen Banddarstellung zugleich ein Liebeslied im weiteren Sinn und lässt sich nicht auf eine einzige Bedeutung reduzieren. Auch Distanz und Entfremdung innerhalb der Band sowie die Musikindustrie gehören zum größeren Albumkontext.</p><h3>Eine Studio-Anekdote</h3><p>Das Radio-Knistern am Anfang wurde tatsächlich in Gilmours Auto vor den Abbey Road Studios aufgenommen. Er stellte das Radio ein und nahm die Geräusche des Sendersuchens mit einem Mikrofon auf. Die Gitarrenaufnahme wurde so gestaltet, als höre jemand die Gitarre aus dem Radio und spiele zu Hause dazu.</p><div class="source-list"><strong>Quellen zum Weiterlesen</strong><br><a href="https://www.pinkfloyd.com/albums/wish-you-were-here/" target="_blank" rel="noopener">Pink Floyd – offizielle Albumseite</a><br><a href="https://www.wshu.org/music/2025-10-08/a-conversation-with-david-gilmour" target="_blank" rel="noopener">NPR – Gespräch mit David Gilmour (2025)</a><br><a href="https://www.guitarworld.com/news/roger-waters-on-writing-pink-floyd-wish-you-were-here" target="_blank" rel="noopener">Guitar World – Roger Waters über die Entstehung</a></div></div></details></section>'}
+function render(){
+ const nav=document.getElementById("songNav"),root=document.getElementById("songs");
+ nav.innerHTML=songs.map((s,i)=>'<button data-song="'+s.id+'" class="'+(i===0?"active":"")+'">'+s.title+'</button>').join("");
+ root.innerHTML=songs.map((s,i)=>'<article class="song '+(i===0?"active":"")+'" id="song-'+s.id+'"><div class="artist">'+s.artist+'</div><h1>'+s.title+'</h1><div class="meta">'+s.meta.map(x=>'<span class="tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>').join("");
+ nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{nav.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+b.dataset.song))}));
+ document.querySelectorAll(".section-nav button").forEach(b=>b.addEventListener("click",()=>{const article=b.closest(".song");article.querySelectorAll(".section-nav button").forEach(x=>x.classList.toggle("active",x===b));article.querySelectorAll(".pane").forEach(x=>x.classList.toggle("active",x.dataset.content===b.dataset.pane))}));
+}
+render();
 </script></body></html>
