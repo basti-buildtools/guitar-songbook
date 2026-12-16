@@ -43,7 +43,8 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .lyric-chord{position:absolute;top:0;left:0;height:2.05em;min-width:46px;padding:5px 8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;font:700 .62em/1 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:center;background:var(--accent-soft);border:1px solid #cbd5c8;border-radius:5px;box-shadow:0 1px 2px #292c2914;touch-action:none}
 .lyric-chord.empty{visibility:hidden;background:transparent;border-color:transparent;box-shadow:none;pointer-events:none}
 .lyric-chord[data-chord-id]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.lyric-chord.dragging{cursor:grabbing;position:relative;z-index:5;pointer-events:none;opacity:.82;transform:scale(1.08);box-shadow:0 3px 9px #0003}
+.lyric-chord.dragging{cursor:grabbing;z-index:5;pointer-events:none;opacity:.82;box-shadow:0 3px 9px #0003}
+.lyric-chord.selected{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 2px 7px #0002}
 .drag-hint{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
 .lyric-instrumental{font:600 14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
 .song-view-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
@@ -74,7 +75,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 2.8</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 2.9</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -283,7 +284,7 @@ function enableChordDragging(){
            placeholder.className='lyric-chord empty';placeholder.textContent='—';
            origin.insertBefore(placeholder,origin.querySelector('.lyric-text'));
          }
-         target.appendChild(chord);
+         target.insertBefore(chord,target.querySelector('.lyric-text'));
          save();
        }
      }
@@ -314,7 +315,8 @@ function render(){
  root.querySelectorAll("[data-open-song]").forEach(b=>b.addEventListener("click",()=>showSong(b.dataset.openSong)));
  root.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",showOverview));
  document.getElementById("backToOverview").addEventListener("click",showOverview);
- document.querySelectorAll(".section-nav").forEach(navEl=>{navEl.addEventListener("click",event=>{const b=event.target.closest("button[data-pane]");if(!b)return;const article=navEl.closest(".song");const target=b.getAttribute("data-pane");navEl.querySelectorAll("button[data-pane]").forEach(x=>x.classList.toggle("active",x===b));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("is-hidden",!selected);pane.setAttribute("aria-hidden",selected?"false":"true");});});});
+ window.showWishPane=function(button){const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("is-hidden",!selected);pane.setAttribute("aria-hidden",selected?"false":"true");});};
+document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",()=>window.showWishPane(button)));
  const viewToggle=document.getElementById("songViewToggle");
  if(viewToggle){
    const classic=document.getElementById("classicSongView");
