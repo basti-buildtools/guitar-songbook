@@ -31,7 +31,7 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .lyric-chord{height:1.25em;line-height:1.15;display:block;font:700 .62em/1.15 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:left}
 .lyric-chord.empty{visibility:hidden}
 .lyric-chord[data-chord-id]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.lyric-chord.dragging{cursor:grabbing;position:relative;z-index:5;opacity:.82;transform:scale(1.12);background:var(--accent-soft);border-radius:3px;box-shadow:0 1px 5px #0002}
+.lyric-chord.dragging{cursor:grabbing;position:relative;z-index:5;pointer-events:none;opacity:.82;transform:scale(1.12);background:var(--accent-soft);border-radius:3px;box-shadow:0 1px 5px #0002}
 .drag-hint{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
 .lyric-instrumental{font:600 14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
 .song-view-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
