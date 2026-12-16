@@ -26,12 +26,12 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .sheet-label{font:700 12px Arial,sans-serif;color:var(--accent);margin-bottom:8px}
 .lyric-card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:clamp(13px,2.4vw,23px);margin:10px 0 17px}
 .verse-label{font:700 10px Arial,sans-serif;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:2px 0 15px}
-.lyric-line{font-size:clamp(17px,2.25vw,22px);line-height:2.55;margin:0 0 7px}
+.lyric-line{font-size:clamp(17px,2.25vw,22px);line-height:2.8;margin:0 0 7px}
 .lyric-word{display:inline-flex;flex-direction:column;vertical-align:bottom;white-space:pre}
-.lyric-chord{height:1.25em;line-height:1.15;display:block;font:700 .62em/1.15 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:left}
-.lyric-chord.empty{visibility:hidden}
+.lyric-chord{height:2.05em;min-width:46px;padding:5px 8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;font:700 .62em/1 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:center;background:var(--accent-soft);border:1px solid #cbd5c8;border-radius:5px;box-shadow:0 1px 2px #292c2914}
+.lyric-chord.empty{visibility:hidden;background:transparent;border-color:transparent;box-shadow:none}
 .lyric-chord[data-chord-id]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.lyric-chord.dragging{cursor:grabbing;position:relative;z-index:5;pointer-events:none;opacity:.82;transform:scale(1.12);background:var(--accent-soft);border-radius:3px;box-shadow:0 1px 5px #0002}
+.lyric-chord.dragging{cursor:grabbing;position:relative;z-index:5;pointer-events:none;opacity:.82;transform:scale(1.08);box-shadow:0 3px 9px #0003}
 .drag-hint{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
 .lyric-instrumental{font:600 14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
 .song-view-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
@@ -62,7 +62,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.8</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.9</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs"></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
