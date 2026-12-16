@@ -35,9 +35,12 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .sheet-label{font:700 12px Arial,sans-serif;color:var(--accent);margin-bottom:8px}
 .lyric-card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:clamp(13px,2.4vw,23px);margin:10px 0 17px}
 .verse-label{font:700 10px Arial,sans-serif;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:2px 0 15px}
-.lyric-line{font-size:clamp(17px,2.25vw,22px);line-height:2.8;margin:0 0 7px}
-.lyric-word{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:bottom;white-space:pre;position:relative}
+.lyric-line{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:0;font-size:clamp(17px,2.25vw,22px);line-height:1.35;margin:0 0 16px;overflow-x:auto;overflow-y:hidden;padding:3px 0 5px;scrollbar-width:thin}
+.lyric-word{display:inline-flex;flex:0 0 auto;flex-direction:column;align-items:flex-start;vertical-align:bottom;white-space:pre;position:relative}
 .lyric-text{display:block;position:relative;z-index:1;line-height:1.35}
+.lyric-word .lyric-chord{margin-bottom:3px}
+.lyric-line::-webkit-scrollbar{height:4px}
+.lyric-line::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 .lyric-chord{height:2.05em;min-width:46px;padding:5px 8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;font:700 .62em/1 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:center;background:var(--accent-soft);border:1px solid #cbd5c8;border-radius:5px;box-shadow:0 1px 2px #292c2914}
 .lyric-chord.empty{visibility:hidden;background:transparent;border-color:transparent;box-shadow:none}
 .lyric-chord[data-chord-id]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -72,7 +75,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 2.2</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 2.3</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -255,14 +258,19 @@ function enableChordDragging(){
      if(!chord.classList.contains('dragging'))return;
      const dx=e.clientX-startX,dy=e.clientY-startY;
      if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
-     chord.style.transform='translate('+dx+'px,'+dy+'px) scale(1.12)';
+     chord.style.transform='translateX('+dx+'px) scale(1.08)';
    });
    const finish=e=>{
      if(!chord.classList.contains('dragging'))return;
      chord.classList.remove('dragging');chord.style.transform='';
      if(moved){
-       const under=document.elementFromPoint(e.clientX,e.clientY);
-       const target=under&&under.closest('.lyric-word');
+       const line=origin.closest('.lyric-line');
+       const candidates=[...line.querySelectorAll('.lyric-word')].filter(word=>word!==origin);
+       const target=candidates.reduce((best,word)=>{
+         const rect=word.getBoundingClientRect();
+         const center=rect.left+rect.width/2;
+         return !best||Math.abs(center-e.clientX)<best.distance?{word,distance:Math.abs(center-e.clientX)}:best;
+       },null)?.word;
        if(target&&view.contains(target)&&target!==origin){
          const displaced=target.querySelector('.lyric-chord[data-chord-id]');
          const empty=target.querySelector('.lyric-chord.empty');
