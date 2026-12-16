@@ -28,7 +28,7 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .back-overview{border:0;background:transparent;color:var(--accent);font:700 11px Arial,sans-serif;padding:0;margin:0 0 18px;cursor:pointer}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}
 .tag{font:10px Arial,sans-serif;color:#526753;background:var(--accent-soft);padding:5px 9px;border-radius:20px}
 .section-nav{margin:20px 0 23px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.pane{display:block}.pane[hidden]{display:none!important}
+.pane{display:block!important}.pane[hidden]{display:none!important}
 .section{margin:25px 0}.section h2{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--warm);margin:0 0 13px}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 15px;overflow-x:auto;margin:10px 0 17px}
 .sheet pre{margin:0;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre; color:var(--ink)}
@@ -74,7 +74,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 2.6</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 2.7</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -314,7 +314,7 @@ function render(){
  root.querySelectorAll("[data-open-song]").forEach(b=>b.addEventListener("click",()=>showSong(b.dataset.openSong)));
  root.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",showOverview));
  document.getElementById("backToOverview").addEventListener("click",showOverview);
- document.querySelectorAll(".section-nav button").forEach(b=>b.addEventListener("click",()=>{const article=b.closest(".song");const target=b.dataset.pane;article.querySelectorAll(".section-nav button").forEach(x=>x.classList.toggle("active",x===b));article.querySelectorAll(".pane[data-content]").forEach(x=>{const selected=x.dataset.content===target;x.hidden=!selected;x.setAttribute("aria-hidden",String(!selected));});}));
+ document.querySelectorAll(".section-nav").forEach(navEl=>{navEl.addEventListener("click",event=>{const b=event.target.closest("button[data-pane]");if(!b)return;const article=navEl.closest(".song");const target=b.getAttribute("data-pane");navEl.querySelectorAll("button[data-pane]").forEach(x=>x.classList.toggle("active",x===b));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.hidden=!selected;pane.style.setProperty("display",selected?"block":"none","important");pane.setAttribute("aria-hidden",selected?"false":"true");});});});
  const viewToggle=document.getElementById("songViewToggle");
  if(viewToggle){
    const classic=document.getElementById("classicSongView");
