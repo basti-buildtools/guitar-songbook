@@ -31,6 +31,11 @@ button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,s
 .lyric-chord{height:1.25em;line-height:1.15;display:block;font:700 .62em/1.15 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:left}
 .lyric-chord.empty{visibility:hidden}
 .lyric-instrumental{font:600 14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.song-view-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.song-view-tools button{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 12px;font:700 11px Arial,sans-serif;color:var(--ink)}
+.song-view-tools span{font:11px Arial,sans-serif;color:var(--muted)}
+.responsive-song-view[hidden]{display:none!important}
+
 @media(orientation:landscape) and (max-height:600px){.shell{max-width:1100px;padding-top:12px}.lyric-line{font-size:clamp(19px,3.2vh,27px);line-height:2.65}.section{margin:15px 0 22px}}
 @media(max-width:420px){.lyric-card{padding:12px 11px}.lyric-line{font-size:17px;line-height:2.5}}
 
@@ -54,7 +59,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.6</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 1.7</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs"></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -172,7 +177,7 @@ function verse(label,lines){return '<div class="lyric-card"><div class="verse-la
 function instrumental(text){return '<div class="lyric-card lyric-instrumental">'+text+'</div>'}
 function wishPanes(){return '<nav class="section-nav" aria-label="Songbereiche"><button class="active" data-pane="play">Songtext</button><button data-pane="chords">Akkorde</button><button data-pane="extras">Solo &amp; Extras</button></nav>'+
 '<section class="pane active" data-content="play"><section class="section"><h2>Intro</h2><p class="hint">Intro · Em7 / G · Em7 / A7sus4</p><div class="sheet"><pre>'+approvedIntro+'</pre></div></section>'+
-'<section class="section"><h2>Songtext</h2><div class="lyric-card"><p class="hint">Strum: G · 320033</p><p class="hint">Repeat intro but play (3) both times for 1st line.</p></div>'+
+'<section class="section"><h2>Songtext</h2><div class="song-view-tools"><button type="button" id="songViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button><span>Standardansicht · Version 1.4</span></div><div id="classicSongView" class="classic-song-view"><div class="sheet"><pre>'+approvedSong+'</pre></div></div><div id="responsiveSongView" class="responsive-song-view" hidden><div class="lyric-card"><p class="hint">Strum: G · 320033</p><p class="hint">Repeat intro but play (3) both times for 1st line.</p></div>'+
 verse('Verse 1',[
 [['C','So,'],['','so'],['','you'],['','think'],['','you'],['','can'],['D/F#','tell,']],
 [['','Heaven'],['','from'],['Am/E','Hell?'],['','Blue'],['','skies'],['','from'],['G','pain?']],
@@ -191,7 +196,7 @@ verse('Verse 3',[
 [['D/F#','Running'],['','over'],['','the'],['','same'],['','old'],['','ground.'],['','What'],['C','have'],['','we'],['','found?']],
 [['','The'],['','same'],['','old'],['Am','fears.'],['','Wish'],['','you'],['','were'],['G','here!']]
 ])+
-'<section class="section"><h2>Instrumental · Outro</h2>'+instrumental('Em7 · G · Em7 · G · Em7 · A7sus4 · Em7 · A7sus4 · G<br>G<br><br>Em7 · G · Em7 · G · Em7 · A7sus4 · Em7 · A7sus4 · G<br>G · (fade out)')+'</section></section>'+
+'<section class="section"><h2>Instrumental · Outro</h2>'+instrumental('Em7 · G · Em7 · G · Em7 · A7sus4 · Em7 · A7sus4 · G<br>G<br><br>Em7 · G · Em7 · G · Em7 · A7sus4 · Em7 · A7sus4 · G<br>G · (fade out)')+'</section></div></section>'+
 '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songs.find(s=>s.id==="wish").chords)+'</section></section>'+
 '<section class="pane" data-content="extras"><section class="section"><h2>Solo · Tabulatur</h2><p class="hint">Die vier Abschnitte vollständig und in Originalreihenfolge. Die Tabulatur kann auf dem Smartphone seitlich gescrollt werden.</p><div class="sheet"><pre>'+approvedSolo+'</pre></div></section></section>'+
 '<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Band und Veröffentlichung</h3><p><strong>Pink Floyd</strong> veröffentlichten „Wish You Were Here“ im September 1975 auf dem gleichnamigen Album. Der Song steht auf der zweiten Albumseite.</p><h3>Entstehung</h3><p>David Gilmour entwickelte das markante Gitarrenmotiv auf einer kurz zuvor gekauften zwölfsaitigen Akustikgitarre. Roger Waters hörte es, bat ihn, es noch einmal zu spielen, und schrieb anschließend den Text. Gilmour erinnerte sich später daran, dass die Idee im Studio spontan entstand.</p><h3>Hintergrund und Bedeutung</h3><p>Das Album kreist um Abwesenheit und Entfremdung. Die Erinnerung an den früheren Bandkollegen Syd Barrett bildet einen wichtigen Hintergrund. Der Titelsong ist laut der offiziellen Banddarstellung zugleich ein Liebeslied im weiteren Sinn und lässt sich nicht auf eine einzige Bedeutung reduzieren. Auch Distanz und Entfremdung innerhalb der Band sowie die Musikindustrie gehören zum größeren Albumkontext.</p><h3>Eine Studio-Anekdote</h3><p>Das Radio-Knistern am Anfang wurde tatsächlich in Gilmours Auto vor den Abbey Road Studios aufgenommen. Er stellte das Radio ein und nahm die Geräusche des Sendersuchens mit einem Mikrofon auf. Die Gitarrenaufnahme wurde so gestaltet, als höre jemand die Gitarre aus dem Radio und spiele zu Hause dazu.</p><div class="source-list"><strong>Quellen zum Weiterlesen</strong><br><a href="https://www.pinkfloyd.com/albums/wish-you-were-here/" target="_blank" rel="noopener">Pink Floyd – offizielle Albumseite</a><br><a href="https://www.wshu.org/music/2025-10-08/a-conversation-with-david-gilmour" target="_blank" rel="noopener">NPR – Gespräch mit David Gilmour (2025)</a><br><a href="https://www.guitarworld.com/news/roger-waters-on-writing-pink-floyd-wish-you-were-here" target="_blank" rel="noopener">Guitar World – Roger Waters über die Entstehung</a></div></div></details></section>'}
@@ -201,6 +206,18 @@ function render(){
  root.innerHTML=songs.map((s,i)=>'<article class="song '+(i===0?"active":"")+'" id="song-'+s.id+'"><div class="artist">'+s.artist+'</div><h1>'+s.title+'</h1><div class="meta">'+s.meta.map(x=>'<span class="tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>').join("");
  nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{nav.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+b.dataset.song))}));
  document.querySelectorAll(".section-nav button").forEach(b=>b.addEventListener("click",()=>{const article=b.closest(".song");article.querySelectorAll(".section-nav button").forEach(x=>x.classList.toggle("active",x===b));article.querySelectorAll(".pane").forEach(x=>x.classList.toggle("active",x.dataset.content===b.dataset.pane))}));
+ const viewToggle=document.getElementById("songViewToggle");
+ if(viewToggle){
+   const classic=document.getElementById("classicSongView");
+   const responsive=document.getElementById("responsiveSongView");
+   viewToggle.addEventListener("click",()=>{
+     const showResponsive=responsive.hidden;
+     responsive.hidden=!showResponsive;
+     classic.hidden=showResponsive;
+     viewToggle.setAttribute("aria-pressed",String(showResponsive));
+     viewToggle.textContent=showResponsive?"Zur ursprünglichen Ansicht wechseln":"Responsiven Lesemodus anzeigen";
+   });
+ }
 }
 render();
 </script></body></html>
