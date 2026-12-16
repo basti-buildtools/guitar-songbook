@@ -75,7 +75,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 3.3</div></header>
+<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 3.4 · DIAGNOSE</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -323,8 +323,15 @@ function render(){
  const cards=pane.querySelectorAll('.chord-card');
  const svgs=pane.querySelectorAll('.chord-card svg');
  const grid=pane.querySelector('.chord-grid');
+ const sheet=pane.querySelector('.sheet');
+ const pre=pane.querySelector('.sheet pre');
  const style=getComputedStyle(pane);
  const rect=pane.getBoundingClientRect();
+ const box=(el)=>el?Math.round(el.getBoundingClientRect().height)+' px (offset '+el.offsetHeight+', scroll '+el.scrollHeight+')':'nicht vorhanden';
+ const parent=article;
+ const parentStyle=getComputedStyle(parent);
+ const parentRect=parent.getBoundingClientRect();
+ const firstCard=pane.querySelector('.chord-card');
  const rows=[
  ['Zielbereich gefunden',!!pane],
  ['Inhalt im HTML',pane.innerHTML.length+' Zeichen'],
@@ -334,7 +341,14 @@ function render(){
  ['CSS display',style.display],
  ['CSS visibility',style.visibility],
  ['CSS opacity',style.opacity],
- ['Höhe des Bereichs',Math.round(rect.height)+' px'],
+ ['Höhe des Bereichs',box(pane)],
+ ['Höhe des inneren Abschnitts',box(pane.firstElementChild)],
+ ['Höhe des Grids',box(grid)],
+ ['Höhe der ersten Akkordkarte',box(firstCard)],
+ ['Höhe des Solo-Blatts',box(sheet)],
+ ['Höhe des Solo-Pre-Elements',box(pre)],
+ ['Song-Container display',parentStyle.display],
+ ['Song-Container Höhe',Math.round(parentRect.height)+' px (offset '+parent.offsetHeight+')'],
  ['Aktive Klasse',pane.classList.contains('active')?'ja':'nein']
  ];
  output.innerHTML='<p><strong>Geprüft: '+(target==='chords'?'Akkorde':'Solo & Extras')+'</strong></p><table style="border-collapse:collapse;width:100%">'+rows.map(([k,v])=>'<tr><td style="padding:3px 8px 3px 0;border-bottom:1px solid #ddd">'+k+'</td><td style="padding:3px 0;border-bottom:1px solid #ddd"><strong>'+v+'</strong></td></tr>').join('')+'</table><p style="margin:8px 0 0;color:#6b6b60">Bitte Screenshot dieser Diagnose senden. Es wurden keine Songdaten verändert.</p>';
