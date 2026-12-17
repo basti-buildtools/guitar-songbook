@@ -5,78 +5,82 @@
 <meta name="theme-color" content="#f3f1e9">
 <title>STEREO SOFA</title>
 <style>
-:root{--paper:#f3f1e9;--ink:#292c29;--muted:#777a70;--line:#dedbd0;--accent:#667c68;--accent-soft:#e4e9df;--warm:#b9785b;--card:#faf9f4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
-.shell{max-width:900px;margin:auto;padding:24px 22px 54px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
-.brand{font:700 12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}.brand b{color:var(--accent)}
-.tagline{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.04em;margin-left:auto;padding-left:18px}
-.version{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}
-h1{font-size:clamp(36px,7vw,54px);line-height:1.04;margin:17px 0 5px;font-weight:400;letter-spacing:-.035em}
-.artist{font:700 11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
-.song-nav,.section-nav{display:flex;gap:7px;flex-wrap:wrap}.song-nav{margin:22px 0 27px}
-button{cursor:pointer}.song-nav button,.section-nav button{font:700 12px Arial,sans-serif;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 13px}
-.song-nav button.active,.section-nav button.active{background:var(--accent);border-color:var(--accent);color:white}
-.song{display:none}.song.active{display:block}
-.song-overview{display:block}.song-overview[hidden]{display:none!important}
-.overview-heading{font-size:clamp(30px,6vw,42px);font-weight:400;letter-spacing:-.03em;margin:28px 0 7px}
-.overview-intro{color:var(--muted);font:13px/1.6 Arial,sans-serif;margin:0 0 22px}
-.overview-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}
-.overview-song{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:17px 18px;color:var(--ink)}
-.overview-song strong{display:block;font:600 19px Georgia,serif;margin-bottom:5px}
-.overview-song span{font:10px Arial,sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.overview-song:active{background:var(--accent-soft)}
-.back-overview{border:0;background:transparent;color:var(--accent);font:700 11px Arial,sans-serif;padding:0;margin:0 0 18px;cursor:pointer}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}
-.tag{font:10px Arial,sans-serif;color:#526753;background:var(--accent-soft);padding:5px 9px;border-radius:20px}
-.section-nav{margin:20px 0 23px;border-bottom:1px solid var(--line);padding-bottom:12px}
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
+:root{--paper:#fbfaf7;--ink:#20211f;--muted:#777870;--line:#e4e1d9;--accent:#f2c814;--accent-dark:#292820;--accent-soft:#fff5c7;--card:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 'Source Sans 3',Arial,sans-serif}
+.shell{max-width:1120px;margin:auto;padding:25px 28px 54px}
+header{display:flex;align-items:center;gap:14px;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 25px/1 'Source Sans 3',Arial,sans-serif;letter-spacing:-.025em}
+.brand-mark{width:39px;height:34px;display:block;flex:0 0 auto}
+.tagline{font:400 15px/1.2 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin-left:5px;padding-left:17px;border-left:1px solid var(--line)}
+.version{margin-left:auto;font:400 11px 'Source Sans 3',Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
+h1{font-size:clamp(34px,5vw,44px);line-height:1.08;margin:8px 0 3px;font-weight:400;letter-spacing:-.025em}
+.artist{font-size:16px;line-height:1.35;font-weight:500;color:var(--muted)}
+.song-nav,.section-nav{display:flex;gap:7px;flex-wrap:wrap}.song-nav{margin:20px 0 25px}
+button{cursor:pointer;font-family:inherit}
+.song-nav button,.section-nav button{font:600 14px 'Source Sans 3',Arial,sans-serif;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:7px;padding:8px 14px}
+.song-nav button.active,.section-nav button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-dark)}
+.song{display:none}.song.active{display:block}.song-overview{display:block}.song-overview[hidden]{display:none!important}
+.overview-heading{font-size:36px;font-weight:400;letter-spacing:-.025em;margin:28px 0 5px}
+.overview-intro{color:var(--muted);font:400 15px/1.5 'Source Sans 3',Arial,sans-serif;margin:0 0 22px}
+.overview-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.overview-song{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:17px 18px;color:var(--ink);transition:background .15s,border-color .15s}
+.overview-song strong{display:block;font:500 20px 'Source Sans 3',Arial,sans-serif;margin-bottom:3px}
+.overview-song span{font:400 14px 'Source Sans 3',Arial,sans-serif;color:var(--muted)}
+.overview-song:hover{background:var(--accent-soft);border-color:#e7d57a}
+.back-overview{border:0;background:transparent;color:var(--muted);font:500 14px 'Source Sans 3',Arial,sans-serif;padding:0;margin:0 0 18px}
+.song-heading{padding:18px 0 17px;border-bottom:1px solid var(--line)}
+.song-subline{font:400 15px 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin-top:3px}
+.play-info{display:flex;gap:9px;flex-wrap:wrap;padding:14px 0 17px;border-bottom:1px solid var(--line)}
+.play-info-label{width:100%;font:600 11px 'Source Sans 3',Arial,sans-serif;letter-spacing:.08em;color:var(--muted);margin:0 0 0}
+.play-tag{display:inline-flex;align-items:center;gap:7px;background:#f2f0e9;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font:500 14px 'Source Sans 3',Arial,sans-serif;color:#41423d}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}.tag{font:500 13px 'Source Sans 3',Arial,sans-serif;color:#55564e;background:#f2f0e9;padding:5px 10px;border-radius:6px}
+.section-nav{margin:18px 0 22px;border-bottom:1px solid var(--line);padding-bottom:10px;gap:6px}
+.section-nav button{border:0;border-radius:6px;background:transparent;padding:8px 14px}.section-nav button.active{background:var(--accent-soft);color:var(--ink)}
 .pane{display:none!important}.pane.active{display:block!important}
-.section{margin:25px 0}.section h2{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--warm);margin:0 0 13px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 15px;overflow-x:auto;margin:10px 0 17px}
-.sheet pre{margin:0;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre; color:var(--ink)}
-.sheet-label{font:700 12px Arial,sans-serif;color:var(--accent);margin-bottom:8px}
-.lyric-card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:clamp(13px,2.4vw,23px);margin:10px 0 17px}
-.verse-label{font:700 10px Arial,sans-serif;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:2px 0 15px}
-.lyric-line{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;font-size:clamp(17px,2.25vw,22px);line-height:1.35;margin:0 0 16px;overflow-x:auto;overflow-y:visible;padding:3px 0 7px;scrollbar-width:thin}
+.section{margin:23px 0}.section h2{font:600 18px 'Source Sans 3',Arial,sans-serif;color:var(--ink);margin:0 0 12px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:15px 17px;overflow-x:auto;margin:10px 0 17px}
+.sheet pre{margin:0;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.sheet-label{font:600 14px 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin-bottom:8px}
+.lyric-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:clamp(13px,2.4vw,23px);margin:10px 0 17px}
+.verse-label{font:600 13px 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin:2px 0 15px}
+.lyric-line{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;font:400 clamp(17px,2.25vw,21px)/1.35 'Source Sans 3',Arial,sans-serif;margin:0 0 16px;overflow-x:auto;overflow-y:visible;padding:3px 0 7px;scrollbar-width:thin}
 .lyric-word{display:inline-block;flex:0 0 auto;position:relative;vertical-align:bottom;white-space:pre;padding-top:2.35em;margin-right:.32em}
 .lyric-text{display:block;position:relative;z-index:1;line-height:1.35;white-space:pre}
-.lyric-line::-webkit-scrollbar{height:4px}
-.lyric-line::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-.lyric-chord{position:absolute;top:0;left:0;height:2.05em;min-width:46px;padding:5px 8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;font:700 .62em/1 Arial,sans-serif;color:var(--accent);white-space:nowrap;text-align:center;background:var(--accent-soft);border:1px solid #cbd5c8;border-radius:5px;box-shadow:0 1px 2px #292c2914;touch-action:none}
+.lyric-line::-webkit-scrollbar{height:4px}.lyric-line::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.lyric-chord{position:absolute;top:0;left:0;height:2.05em;min-width:46px;padding:5px 8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;font:600 .62em/1 'Source Sans 3',Arial,sans-serif;color:#514511;white-space:nowrap;text-align:center;background:var(--accent-soft);border:1px solid #e8d77d;border-radius:5px;box-shadow:0 1px 2px #292c2914;touch-action:none}
 .lyric-chord.empty{visibility:hidden;background:transparent;border-color:transparent;box-shadow:none;pointer-events:none}
 .lyric-chord[data-chord-id]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .lyric-chord.dragging{cursor:grabbing;z-index:5;pointer-events:none;opacity:.82;box-shadow:0 3px 9px #0003}
 .lyric-chord.selected{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 2px 7px #0002}
-.drag-hint{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
-.lyric-instrumental{font:600 17px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.drag-hint{font:400 13px/1.5 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin:0 0 12px}
+.lyric-instrumental{font:500 16px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
 .song-view-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
-.song-view-tools button{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 12px;font:700 11px Arial,sans-serif;color:var(--ink)}
-.song-view-tools span{font:11px Arial,sans-serif;color:var(--muted)}
-.responsive-song-view[hidden]{display:none!important}
-
-@media(orientation:landscape) and (max-height:600px){.shell{max-width:1100px;padding-top:12px}.lyric-line{font-size:clamp(19px,3.2vh,27px);line-height:2.65}.section{margin:15px 0 22px}}
-@media(max-width:420px){.lyric-card{padding:12px 11px}.lyric-line{font-size:17px;line-height:2.5}}
-
-.hint{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:8px 0 13px}
+.song-view-tools button{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:8px 12px;font:500 13px 'Source Sans 3',Arial,sans-serif;color:var(--ink)}
+.song-view-tools span{font:400 13px 'Source Sans 3',Arial,sans-serif;color:var(--muted)}.responsive-song-view[hidden]{display:none!important}
+@media(orientation:landscape) and (max-height:600px){.shell{max-width:1100px;padding-top:12px}.lyric-line{font-size:clamp(19px,3.2vh,26px);line-height:2.65}.section{margin:15px 0 22px}}
+@media(max-width:420px){.shell{padding:17px 14px 38px}.brand{font-size:21px}.brand-mark{width:33px;height:29px}.tagline{font-size:13px;padding-left:10px}.version{display:none}.lyric-card{padding:12px 11px}.lyric-line{font-size:17px;line-height:2.5}}
+.hint{font:400 14px/1.5 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin:8px 0 13px}
 .chord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:17px 0}
-.chord-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 8px;text-align:center}
-.chord-card strong{display:block;font:700 15px Arial,sans-serif;color:var(--accent);margin-bottom:5px}
+.chord-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 8px;text-align:center}
+.chord-card strong{display:block;font:600 16px 'Source Sans 3',Arial,sans-serif;color:var(--ink);margin-bottom:5px}
 .chord-card svg{display:block;width:100%;max-width:105px;height:104px;margin:0 auto}
-.chord-card small{display:block;font:11px ui-monospace,monospace;color:var(--muted);margin-top:4px}
-.chord-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:15px}
+.chord-card small{display:block;font:12px ui-monospace,monospace;color:var(--muted);margin-top:4px}
+.chord-note{font:13px 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin-top:15px}
 .background{border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
-details{background:rgba(250,249,244,.65);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-summary{cursor:pointer;list-style:none;font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
+details{background:rgba(255,254,250,.7);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+summary{cursor:pointer;list-style:none;font:600 14px 'Source Sans 3',Arial,sans-serif;color:var(--muted)}
 summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:right;font-size:15px}details[open] summary:after{content:"−"}
-.story{padding-top:13px;font-size:14px;line-height:1.65}.story h3{font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin:15px 0 5px}
-.story p{margin:5px 0 11px}.story a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-.source-list{font:11px/1.6 Arial,sans-serif;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
-.footer{border-top:1px solid var(--line);padding-top:12px;margin-top:38px;display:flex;justify-content:space-between;color:var(--muted);font:10px Arial,sans-serif}
-@media(max-width:600px){.shell{padding:18px 14px 40px}.sheet pre{font-size:11px}.section-nav{gap:5px}.section-nav button{padding:9px 10px}.chord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.story{padding-top:13px;font:400 15px/1.6 'Source Sans 3',Arial,sans-serif}.story h3{font:600 16px 'Source Sans 3',Arial,sans-serif;color:var(--ink);margin:15px 0 5px}
+.story p{margin:5px 0 11px}.story a{color:#66540b;text-decoration:underline;text-underline-offset:2px}
+.source-list{font:13px/1.6 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.footer{border-top:1px solid var(--line);padding-top:12px;margin-top:38px;display:flex;justify-content:space-between;color:var(--muted);font:400 13px 'Source Sans 3',Arial,sans-serif}
+@media(max-width:600px){.shell{padding:18px 14px 40px}.sheet pre{font-size:11px}.section-nav{gap:3px}.section-nav button{padding:8px 10px}.chord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.song-nav,.section-nav,.footer{display:none}.song,.pane{display:block!important}}
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand"><b>STEREO SOFA</b></div><div class="tagline">einfach mal singen.</div><div class="version">VERSION 3.7</div></header>
+<header><div class="brand"><svg class="brand-mark" viewBox="0 0 64 54" aria-label="Sofa-Signet" role="img"><path d="M12 25V17C12 10 17 6 24 6H40C47 6 52 10 52 17V25" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 25C4 25 3 29 3 34V39C3 43 6 46 10 46H54C58 46 61 43 61 39V34C61 29 60 25 56 25C52 25 50 28 50 32V35H14V32C14 28 12 25 8 25Z" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 35H50M12 46V51M52 46V51" fill="none" stroke="#20211f" stroke-width="3.5" stroke-linecap="round"/><circle cx="25" cy="17" r="2" fill="#20211f"/><circle cx="32" cy="17" r="2" fill="#20211f"/><circle cx="39" cy="17" r="2" fill="#20211f"/></svg><b>STEREO SOFAS</b></div><div class="tagline">einfach mal singen.</div><div class="version">VERSION 3.8</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
@@ -304,7 +308,7 @@ function render(){
  const nav=document.getElementById("songNav"),root=document.getElementById("songs");
  nav.innerHTML='<button type="button" id="backToOverview">← Übersicht</button>'+songs.map(s=>'<button data-song="'+s.id+'">'+s.title+'</button>').join("");
  const overview='<section class="song-overview" id="songOverview"><h1 class="overview-heading">Dein Songbook</h1><p class="overview-intro">Wähle einen Song aus deiner Sammlung.</p><div class="overview-list">'+[...songs].sort((a,b)=>a.title.localeCompare(b.title,"de",{sensitivity:"base"})).map(s=>'<button class="overview-song" type="button" data-open-song="'+s.id+'"><strong>'+s.title+'</strong><span>'+s.artist+'</span></button>').join("")+'</div></section>';
- root.innerHTML=overview+songs.map(s=>'<article class="song" id="song-'+s.id+'"><div class="artist">'+s.artist+'</div><h1>'+s.title+'</h1><div class="meta">'+s.meta.map(x=>'<span class="tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>').join("");
+ root.innerHTML=overview+songs.map(s=>{const release=s.artist.match(/\\s·\\s(\\d{4})$/)?.[1]||"";const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
  const showSong=id=>{
    root.querySelector("#songOverview").hidden=true;
    root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+id));
