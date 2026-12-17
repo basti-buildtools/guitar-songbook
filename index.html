@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f1e9">
-<title>Guitar Songbook</title>
+<title>STEREO SOFA</title>
 <style>
 :root{--paper:#f3f1e9;--ink:#292c29;--muted:#777a70;--line:#dedbd0;--accent:#667c68;--accent-soft:#e4e9df;--warm:#b9785b;--card:#faf9f4}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
 .shell{max-width:900px;margin:auto;padding:24px 22px 54px}
-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
 .brand{font:700 12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}.brand b{color:var(--accent)}
+.tagline{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.04em;margin-left:auto;padding-left:18px}
 .version{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}
 h1{font-size:clamp(36px,7vw,54px);line-height:1.04;margin:17px 0 5px;font-weight:400;letter-spacing:-.035em}
 .artist{font:700 11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
@@ -75,7 +76,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><div class="brand">♪ <b>Guitar</b> Songbook</div><div class="version">VERSION 3.7</div></header>
+<header><div class="brand"><b>STEREO SOFA</b></div><div class="tagline">einfach mal singen.</div><div class="version">VERSION 3.7</div></header>
 <nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook</span><span>Einfach spielen.</span></div></div>
 <script>
