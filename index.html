@@ -240,25 +240,9 @@ verse('Verse 3',[
 '</section><section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songs.find(s=>s.id==="wish").chords)+'</section></section>'+
 '<section class="pane" data-content="extras"><section class="section"><h2>Solo · Tabulatur</h2><p class="hint">Die vier Abschnitte vollständig und in Originalreihenfolge. Die Tabulatur kann auf dem Smartphone seitlich gescrollt werden.</p><div class="sheet"><pre>'+approvedSolo+'</pre></div></section></section>'+
 '<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Band und Veröffentlichung</h3><p><strong>Pink Floyd</strong> veröffentlichten „Wish You Were Here“ im September 1975 auf dem gleichnamigen Album. Der Song steht auf der zweiten Albumseite.</p><h3>Entstehung</h3><p>David Gilmour entwickelte das markante Gitarrenmotiv auf einer kurz zuvor gekauften zwölfsaitigen Akustikgitarre. Roger Waters hörte es, bat ihn, es noch einmal zu spielen, und schrieb anschließend den Text. Gilmour erinnerte sich später daran, dass die Idee im Studio spontan entstand.</p><h3>Hintergrund und Bedeutung</h3><p>Das Album kreist um Abwesenheit und Entfremdung. Die Erinnerung an den früheren Bandkollegen Syd Barrett bildet einen wichtigen Hintergrund. Der Titelsong ist laut der offiziellen Banddarstellung zugleich ein Liebeslied im weiteren Sinn und lässt sich nicht auf eine einzige Bedeutung reduzieren. Auch Distanz und Entfremdung innerhalb der Band sowie die Musikindustrie gehören zum größeren Albumkontext.</p><h3>Eine Studio-Anekdote</h3><p>Das Radio-Knistern am Anfang wurde tatsächlich in Gilmours Auto vor den Abbey Road Studios aufgenommen. Er stellte das Radio ein und nahm die Geräusche des Sendersuchens mit einem Mikrofon auf. Die Gitarrenaufnahme wurde so gestaltet, als höre jemand die Gitarre aus dem Radio und spiele zu Hause dazu.</p><div class="source-list"><strong>Quellen zum Weiterlesen</strong><br><a href="https://www.pinkfloyd.com/albums/wish-you-were-here/" target="_blank" rel="noopener">Pink Floyd – offizielle Albumseite</a><br><a href="https://www.wshu.org/music/2025-10-08/a-conversation-with-david-gilmour" target="_blank" rel="noopener">NPR – Gespräch mit David Gilmour (2025)</a><br><a href="https://www.guitarworld.com/news/roger-waters-on-writing-pink-floyd-wish-you-were-here" target="_blank" rel="noopener">Guitar World – Roger Waters über die Entstehung</a></div></div></details></section>'}
-function enableChordDragging(){
- const view=document.getElementById("responsiveSongView");
+function enableChordDragging(viewId,storageKey){
+ const view=document.getElementById(viewId);
  if(!view)return;
- const storageKey="guitar-songbook-wish-chord-positions-v1";
- let saved={};
- try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){}
- Object.entries(saved).forEach(([chordId,wordId])=>{
-   const chord=view.querySelector('[data-chord-id="'+chordId+'"]');
-   const target=view.querySelector('[data-word-id="'+wordId+'"]');
-   if(chord&&target&&chord.parentElement!==target){
-     const empty=target.querySelector('.lyric-chord.empty');
-     if(empty)empty.remove();
-     chord.parentElement.querySelector('.lyric-chord.empty')?.remove();
-     chord.parentElement.appendChild(document.createElement('span'));
-     chord.parentElement.lastElementChild.className='lyric-chord empty';
-     chord.parentElement.lastElementChild.textContent='—';
-     target.insertBefore(chord,target.querySelector('.lyric-text'));
-   }
- });
  function save(){
    const positions={};
    view.querySelectorAll('.lyric-chord[data-chord-id]').forEach(chord=>{
@@ -316,7 +300,7 @@ function render(){
  const nav=document.getElementById("songNav"),root=document.getElementById("songs");
  nav.innerHTML='<button type="button" id="backToOverview">← Übersicht</button>'+songs.map(s=>'<button data-song="'+s.id+'">'+s.title+'</button>').join("");
  const overview='<section class="song-overview" id="songOverview"><h1 class="overview-heading">Dein Songbook</h1><p class="overview-intro">Wähle einen Song aus deiner Sammlung.</p><div class="overview-list">'+[...songs].sort((a,b)=>a.title.localeCompare(b.title,"de",{sensitivity:"base"})).map(s=>'<button class="overview-song" type="button" data-open-song="'+s.id+'"><strong>'+s.title+'</strong><span>'+s.artist+'</span></button>').join("")+'</div></section>';
- root.innerHTML=overview+songs.map(s=>{const release=s.artist.match(/\\s·\\s(\\d{4})$/)?.[1]||"";const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
+ root.innerHTML=overview+songs.map(s=>{const release=s.artist.match(/\s·\s(\d{4})$/)?.[1]||"";const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
  const showSong=id=>{
    root.querySelector("#songOverview").hidden=true;
    root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+id));
