@@ -203,7 +203,11 @@ function hotdogResponsiveMarkup(){
   if(pending.length){
    const words=[...line.matchAll(/\S+/g)].map(w=>({word:w[0],col:w.index,chord:""}));
    pending.forEach(p=>{if(!words.length)return;let best=words[0];words.forEach(w=>{if(Math.abs(w.col-p.col)<Math.abs(best.col-p.col))best=w;});best.chord=p.chord;});
-   out.push('<div class="lyric-card"><p class="lyric-line">'+words.map(w=>'<span class="lyric-word"><span class="lyric-chord '+(w.chord?"":"empty")+'">'+(w.chord||"—")+'</span><span class="lyric-text">'+esc(w.word)+'</span></span>').join(" ")+'</p></div>');
+   out.push('<div class="lyric-card"><p class="lyric-line">'+words.map(w=>{
+    const wordId='w'+(lyricWordCounter++);
+    const chordId=w.chord?' data-chord-id="c'+(lyricChordCounter++)+'"':'';
+    return '<span class="lyric-word" data-word-id="'+wordId+'"><span class="lyric-chord '+(w.chord?'':'empty')+'"'+chordId+'>'+(w.chord||'—')+'</span><span class="lyric-text">'+esc(w.word)+'</span></span>';
+   }).join(" ")+'</p></div>');
    pending=[];
   }else{out.push('<div class="lyric-card"><p class="lyric-line">'+esc(line)+'</p></div>');}
  }
