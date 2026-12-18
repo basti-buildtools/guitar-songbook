@@ -295,7 +295,7 @@ No, she doesn't know what she's   mis - sing.
 [Outro]
 E  A  E  H  E   A (G#m) (F#m)  E`;
  return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="chords">Akkorde</button></nav>'+
- '<section class="pane active" data-content="play"><section class="section"><h2>Songtext mit Intro und Tabulatur</h2><p class="hint">Intro und Chorus-Tabulatur stehen direkt im Ablauf, damit ihr beim gemeinsamen Spielen nicht wechseln müsst.</p><div class="sheet"><pre>'+songText+'</pre></div></section></section>'+
+ '<section class="pane active" data-content="play"><section class="section"><div class="song-view-tools"><button type="button" id="teenageViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button></div><div id="teenageClassicView"><div class="sheet"><pre id="teenageChordSource">'+songText+'</pre></div></div><div id="teenageResponsiveView" class="responsive-song-view" hidden><p class="drag-hint">Akkorde antippen und bei Bedarf auf ein anderes Wort ziehen. Positionen werden auf diesem Gerät gespeichert.</p></div></section></section>'+
  '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songChords)+'</section></section>'+
  '<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Eine erfundene Außenseiter-Geschichte</h3><p>Brendan B. Brown schrieb „Teenage Dirtbag“ zunächst ausgehend von einem Gitarrenriff, das er schon seit seiner College-Zeit im Kopf hatte. Die Geschichte um den Außenseiter, Noelle und den Schulball ist fiktional – sie enthält aber Eindrücke aus Browns Jugend auf Long Island. Brown beschreibt den Song als Geschichte über Einsamkeit und Identität, nicht als autobiografischen Tatsachenbericht.</p><h3>Iron Maiden gehört zur Geschichte</h3><p>Die Liebe des Erzählers zu Iron Maiden ist kein Zufall: Brown war selbst als Teenager ein großer Fan von Heavy Metal. Der Kontrast zwischen dem Außenseiter und der vermeintlich unerreichbaren Mitschülerin gibt dem Song seine Coming-of-Age-Dramaturgie. Der Song erschien 2000 auf dem selbstbetitelten Debütalbum von Wheatus und wurde auch durch den Film <em>Loser</em> bekannt.</p><div class="source-list"><strong>Quellen zum Weiterlesen</strong><br><a href="https://www.theguardian.com/music/2019/may/22/how-we-made-teenage-dirtbag-wheatus-brendan-b-brown-philip-a-jimenez" target="_blank" rel="noopener">The Guardian – Brendan B. Brown über die Entstehung (2019)</a><br><a href="https://discover.ticketmaster.co.uk/interview/wheatus-brendan-b-brown-on-the-story-behind-teenage-dirtbag-60023/" target="_blank" rel="noopener">Ticketmaster – Interview zu Geschichte und Bedeutung (2023)</a></div></div></details></section>';
 }
@@ -399,6 +399,41 @@ function hotdogPanes(){
  '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(song.chords)+'</section></section>'+
  '<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Für einen Kinofilm geschrieben</h3><p>„Ein Hotdog unten am Hafen“ entstand für den Soundtrack zu Leander Haußmanns Film <em>Robert Zimmermann wundert sich über die Liebe</em> (2008). Die Single erschien am 8. August 2008; der Soundtrack folgte am 22. August.</p><h3>Eine Aufzählung mit eigener Dramaturgie</h3><p>Sven Regener beschreibt die Idee des Songs als eine Aufzählung von Dingen, die im Film passieren. Die scheinbar lose Folge aus Alltagsbeobachtungen, Orten und absurden Einfällen bildet so ein kleines Panorama der Filmwelt. Zugleich handeln die Lieder von Element of Crime für Regener immer auch von Menschen – hier klingt das besonders in der widersprüchlichen Zeile über Nähe und Abstand in einer Beziehung an.</p><div class="source-list"><strong>Quellen</strong><br><a href="https://www.universal-music.de/elementofcrime/musik/ein-hot-dog-unten-am-hafen-104049" target="_blank" rel="noopener">Universal Music – Single und Veröffentlichungsdatum</a><br><a href="https://www.unicross.uni-freiburg.de/sven-regener-im-interview/" target="_blank" rel="noopener">uniCROSS – Interview mit Sven Regener</a><br><a href="https://www.element-of-crime.de/products/robert-zimmermann-wundert-sich-ueber-die-liebe-104165" target="_blank" rel="noopener">Element of Crime – Soundtrack-Veröffentlichung</a><p class="hint">Vorlage für Songtext und Akkordsetzung: Ultimate Guitar.</p></div></div></details></section>';
 }
+function teenageResponsiveMarkup(){
+ const source=document.getElementById("teenageChordSource");
+ if(!source)return "";
+ const lines=source.textContent.split("\n"),out=[];
+ const chordPattern=/^(?:E|H|A|C#m|G#m|Asus2|F#m)$/;
+ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],trim=line.trim();
+  if(!trim)continue;
+  if(/^\[[^\]]+\]/.test(trim)){
+   out.push('<div class="lyric-card"><div class="verse-label">'+esc(trim.slice(1,trim.indexOf("]")))+'</div></div>');
+   continue;
+  }
+  if(/^[eHGD A E]\|/.test(trim)){
+   const tab=[line];
+   while(i+1<lines.length&&/^[eHGD A E]\|/.test(lines[i+1].trim()))tab.push(lines[++i]);
+   out.push('<div class="sheet"><pre>'+esc(tab.join("\n"))+'</pre></div>');
+   continue;
+  }
+  const tokens=[...line.matchAll(/\S+/g)];
+  const chords=tokens.filter(t=>chordPattern.test(t[0]));
+  const words=tokens.filter(t=>!chordPattern.test(t[0]));
+  if(chords.length&&words.length){
+   const parts=words.map(w=>({chord:"",word:esc(w[0])}));
+   chords.forEach(c=>{let target=words.findIndex(w=>w.index>c.index);if(target<0)target=parts.length-1;if(target>=0)parts[target].chord=c[0];});
+   const mapped=parts.map(p=>[p.chord,p.word]);
+   out.push(verse("",[mapped]));
+  }else if(chords.length){
+   out.push('<div class="lyric-card"><div class="lyric-instrumental">'+esc(trim.replace(/\s+/g," · "))+'</div></div>');
+  }else{
+   out.push('<div class="lyric-card"><p class="lyric-line">'+esc(line)+'</p></div>');
+  }
+ }
+ return out.join("");
+}
 function enableChordDragging(viewId,storageKey){
  const view=document.getElementById(viewId);
  if(!view)return;
@@ -459,8 +494,9 @@ function render(){
  const nav=document.getElementById("songNav"),root=document.getElementById("songs");
  nav.innerHTML='<button type="button" id="backToOverview">← Übersicht</button>';
  const overview='<section class="song-overview" id="songOverview"><h1 class="overview-heading">Songbook</h1><div class="overview-list">'+[...songs].sort((a,b)=>a.title.localeCompare(b.title,"de",{sensitivity:"base"})).map(s=>'<button class="overview-song" type="button" data-open-song="'+s.id+'"><strong>'+s.title+'</strong><span>'+s.artist+'</span></button>').join("")+'</div></section>';
- root.innerHTML=overview+songs.map(s=>{const release=s.id==="hotdog"?"":(s.artist.match(/\s·\s(\d{4})$/)?.[1]||"");const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.id==="hotdog"?hotdogPanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
+ root.innerHTML=overview+songs.map(s=>{const release=s.id==="hotdog"?"":(s.artist.match(/\s·\s(\d{4})$/)?.[1]||"");const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.id==="hotdog"?hotdogPanes():s.id==="teenage-dirtbag"?s.html:s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
  const hotdogView=document.getElementById("hotdogResponsiveView");if(hotdogView)hotdogView.innerHTML+=hotdogResponsiveMarkup();
+ const teenageView=document.getElementById("teenageResponsiveView");if(teenageView)teenageView.innerHTML+=teenageResponsiveMarkup();
  const showSong=id=>{
    root.querySelector("#songOverview").hidden=true;
    root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+id));
@@ -481,11 +517,12 @@ function render(){
  document.getElementById("brandHome").addEventListener("click",showOverview);
  document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("active",selected);pane.removeAttribute("hidden");pane.style.setProperty("display",selected?"block":"none","important");});}));
  const toggles=[{button:"songViewToggle",classic:"classicSongView",responsive:"responsiveSongView"},{button:"landslideViewToggle",classic:"landslideClassicView",responsive:"landslideResponsiveView"},
-{button:"hotdogViewToggle",classic:"hotdogClassicView",responsive:"hotdogResponsiveView"}];
+{button:"hotdogViewToggle",classic:"hotdogClassicView",responsive:"hotdogResponsiveView"},{button:"teenageViewToggle",classic:"teenageClassicView",responsive:"teenageResponsiveView"}];
  toggles.forEach(item=>{const button=document.getElementById(item.button);if(!button)return;const classic=document.getElementById(item.classic);const responsive=document.getElementById(item.responsive);button.addEventListener("click",()=>{const showResponsive=responsive.hidden;responsive.hidden=!showResponsive;classic.hidden=showResponsive;button.setAttribute("aria-pressed",String(showResponsive));button.textContent=showResponsive?"Zur ursprünglichen Ansicht wechseln":"Responsiven Lesemodus anzeigen";});});
 }
 render();
 enableChordDragging("responsiveSongView","guitar-songbook-wish-chord-positions-v1");
 enableChordDragging("landslideResponsiveView","guitar-songbook-landslide-chord-positions-v1");
 enableChordDragging("hotdogResponsiveView","guitar-songbook-hotdog-chord-positions-v1");
+enableChordDragging("teenageResponsiveView","guitar-songbook-teenage-dirtbag-chord-positions-v1");
 </script></body></html>
