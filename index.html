@@ -85,8 +85,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </head>
 <body><div class="shell">
 <header><button type="button" class="brand" id="brandHome" aria-label="Zur Songübersicht"><svg class="brand-mark" viewBox="0 0 64 54" aria-label="Sofa-Signet" role="img"><path d="M12 25V17C12 10 17 6 24 6H40C47 6 52 10 52 17V25" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 25C4 25 3 29 3 34V39C3 43 6 46 10 46H54C58 46 61 43 61 39V34C61 29 60 25 56 25C52 25 50 28 50 32V35H14V32C14 28 12 25 8 25Z" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 35H50M12 46V51M52 46V51" fill="none" stroke="#20211f" stroke-width="3.5" stroke-linecap="round"/><circle cx="25" cy="17" r="2" fill="#20211f"/><circle cx="32" cy="17" r="2" fill="#20211f"/><circle cx="39" cy="17" r="2" fill="#20211f"/></svg><b>STEREO SOFAS</b></button><div class="version">VERSION 4.0</div></header>
-<nav class="song-nav" id="songNav" aria-label="Songs" hidden></nav><main id="songs"></main>
-<div class="footer"><span>Guitar Songbook · Version 3.9</span></div></div>
+<nav class="song-nav" id="songNav" aria-label="Zur Übersicht"></nav><main id="songs"></main>
+<div class="footer"><span>Guitar Songbook · Version 4.0</span></div></div>
 <script>
 const approvedIntro = `                      Em7                G
 e|------------------3-3----------------3-3---------|
@@ -335,7 +335,7 @@ function enableChordDragging(viewId,storageKey){
 }
 function render(){
  const nav=document.getElementById("songNav"),root=document.getElementById("songs");
- nav.innerHTML='<button type="button" id="backToOverview">← Übersicht</button>'+songs.map(s=>'<button data-song="'+s.id+'">'+s.title+'</button>').join("");
+ nav.innerHTML='<button type="button" id="backToOverview">← Übersicht</button>';
  const overview='<section class="song-overview" id="songOverview"><h1 class="overview-heading">Songbook</h1><div class="overview-list">'+[...songs].sort((a,b)=>a.title.localeCompare(b.title,"de",{sensitivity:"base"})).map(s=>'<button class="overview-song" type="button" data-open-song="'+s.id+'"><strong>'+s.title+'</strong><span>'+s.artist+'</span></button>').join("")+'</div></section>';
  root.innerHTML=overview+songs.map(s=>{const release=s.id==="hotdog"?"":(s.artist.match(/\s·\s(\d{4})$/)?.[1]||"");const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.id==="hotdog"?hotdogPanes():s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
  const hotdogView=document.getElementById("hotdogResponsiveView");if(hotdogView)hotdogView.innerHTML+=hotdogResponsiveMarkup();
@@ -349,7 +349,7 @@ function render(){
  const showOverview=()=>{
    root.querySelectorAll(".song").forEach(x=>x.classList.remove("active"));
    root.querySelector("#songOverview").hidden=false;
-   nav.hidden=true;
+   nav.hidden=false;
    window.scrollTo(0,0);
  };
  nav.querySelectorAll("[data-song]").forEach(b=>b.addEventListener("click",()=>showSong(b.dataset.song)));
