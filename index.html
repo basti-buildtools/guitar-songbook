@@ -194,7 +194,7 @@ function lithiumHtml(){
  '<section class="background"><details><summary>Hintergrund / Spielhinweise</summary><div class="story"><p>In der Originalversion wird der Song laut deiner Vorlage in Dropped D gespielt und beginnt mit einem E-Akkord. Für diese Spielweise muss die Gitarre einen Ganzton tiefer gestimmt und die Akkorde einen Ganzton höher transponiert werden.</p><p>Für mehr Dynamik können die Saiten im Intro und in den Strophen gedämpft gespielt werden; in den „Yeah“-Zeilen wird normal angeschlagen.</p></div></details></section>';
 }
 function teenageDirtbagHtml(){
- const songText = \`[Intro]  E  H  E  A  E  H  E  A
+ const songText = `[Intro]  E  H  E  A  E  H  E  A
 (Let top two open notes ring)
 
 e|--------0--------0--------0-------0-|
@@ -292,7 +292,7 @@ Yeeah, -------- Dirtbag, ----------
 No, she doesn't know what she's   mis - sing.
 
 [Outro]
-E  A  E  H  E   A (G#m) (F#m)  E\`;
+E  A  E  H  E   A (G#m) (F#m)  E`;
  return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="chords">Akkorde</button></nav>'+
  '<section class="pane active" data-content="play"><section class="section"><h2>Songtext mit Intro und Tabulatur</h2><p class="hint">Intro und Chorus-Tabulatur stehen direkt im Ablauf, damit ihr beim gemeinsamen Spielen nicht wechseln müsst.</p><div class="sheet"><pre>'+songText+'</pre></div></section></section>'+
  '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songs.find(s=>s.id==="teenage-dirtbag").chords)+'</section></section>'+
