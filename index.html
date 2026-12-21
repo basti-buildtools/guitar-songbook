@@ -372,7 +372,7 @@ function hotdogResponsiveMarkup(){
   if(tokens.length&&tokens.every(t=>chordPattern.test(t[0]))){pending=tokens.map(t=>({chord:t[0],col:t.index}));continue;}
   if(pending.length){
    const words=[...line.matchAll(/\S+/g)].map(w=>({word:w[0],col:w.index,chord:""}));
-   pending.forEach(p=>{if(!words.length)return;let best=words[0];words.forEach(w=>{if(Math.abs(w.col-p.col)<Math.abs(best.col-p.col))best=w;});best.chord=p.chord;});
+   pending.forEach(p=>{if(!words.length)return;let best=words[0];words.forEach(w=>{if(Math.abs(w.col-p.col)<=Math.abs(best.col-p.col))best=w;});best.chord=p.chord;});
    out.push('<div class="lyric-card"><p class="lyric-line">'+words.map(w=>{
     const wordId='w'+(lyricWordCounter++);
     const chordId=w.chord?' data-chord-id="c'+(lyricChordCounter++)+'"':'';
