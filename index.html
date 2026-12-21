@@ -606,9 +606,11 @@ function render(){
    window.scrollTo(0,0);
  };
  const showOverview=()=>{
+   showArea("songbook");
    root.querySelectorAll(".song").forEach(x=>x.classList.remove("active"));
    root.querySelector("#songOverview").hidden=false;
    nav.hidden=false;
+   nav.querySelectorAll("[data-song]").forEach(x=>x.classList.remove("active"));
    window.scrollTo(0,0);
  };
  nav.querySelectorAll("[data-song]").forEach(b=>b.addEventListener("click",()=>showSong(b.dataset.song)));
