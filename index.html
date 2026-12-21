@@ -87,6 +87,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 .responsive-song-view{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:clamp(13px,2.4vw,23px);margin:10px 0 17px}
 .responsive-song-view .lyric-card{background:transparent;border:0;border-radius:0;padding:0;margin:0}
 .responsive-song-view .lyric-line{margin-bottom:13px}
+.responsive-tab{max-width:100%;overflow-x:auto}.responsive-tab pre{min-width:max-content}
 </style>
 </head>
 <body><div class="shell">
@@ -335,15 +336,17 @@ function norwegianWoodHtml(){
  const songChords=[["D","xx0232"],["C","x32010"],["G","320003"],["Dm","xx0231"],["Em","022000"],["A","x02220"]];
  const songText="[Intro]\nD   C   G   D\n\n[Sitar – Einzelnoten (relativ zum Capo)]\ne|--------------------------|\nH|--------------------------|\nG|-2-4-2-0-----0------0-----|\nD|---------4-2---4-0--------|\nA|------------------3--2-0--|\nE|--------------------------|\n\n[Verse 1]\nD                                   C        G   D\nI once had a girl, or should I say, she once had me\nD                                      C    G    D\nShe showed me her room, isn't it good, Norwegian wood\nDm                                         G    (G)\nShe asked me to stay and she told me to sit anywhere\nDm                                           Em   A\nSo I looked around and I noticed there wasn't a chair\nD                               C        G   D\nI sat on a rug, biding my time, drinking her wine\nD                                       C         G   D\nWe talked until two, and then she said, it's time for bed\n\n[Sitar – 2x]\ne|--------------------------|\nH|--------------------------|\nG|-2-4-2-0-----0------0-----|\nD|---------4-2---4-0--------|\nA|------------------3--2-0--|\nE|--------------------------|\n\n[Verse 2]\nDm                                               G    (G)\nShe told me she worked in the morning and started to laugh\nDm                                                Em   A\nI told her I didn't and crawled off to sleep in the bath\nD                              C         G   D\nAnd when I awoke, I was alone, this bird had flown\nD                                C    G    D\nSo, I lit a fire, isn't it good, Norwegian wood";
  return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="chords">Akkorde</button></nav>'+
- '<section class="pane active" data-content="play"><section class="section"><div class="sheet"><pre>'+songText+'</pre></div></section></section>'+
+ '<section class="pane active" data-content="play"><section class="section"><div class="song-view-tools"><button type="button" id="norwegianViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button></div><div id="norwegianClassicView"><div class="sheet"><pre id="norwegianChordSource">'+songText+'</pre></div></div><div id="norwegianResponsiveView" class="responsive-song-view" hidden><p class="drag-hint">Akkorde lassen sich antippen und bei Bedarf verschieben. Tabulaturen können seitlich gescrollt werden.</p></div></section></section>'+
  '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songChords)+'</section></section>';
 }
 
 function underTheBridgeHtml(){
  const songText="[Intro]\nD   F#   D   F#   D   F#   D   F#\n\n[Verse 1]\nE          H             C#m          G#m A\nSometimes I feel like I don't have a partner\nE          H           C#m     A\nSometimes I feel like my only friend\nE      H            C#m     G#m A\nIs the city I live in, the city of angels\nE         H       C#m       A     Emaj7\nLonely as I am, together we cry\n\n[Verse 2]\nE            H              C#m         G#m A\nI drive on her streets 'cause she's my companion\nE                H                C#m         A\nI walk through her hills 'cause she knows who I am\nE            H             C#m       G#m A\nShe sees my good deeds and she kisses me windy\nE       H          C#m       A     Emaj7\nI never worry, now that is a lie\n\n[Chorus]\nF#m                  E    H*     F#m\nWell, I don't ever want to feel like I did that day\nF#m                    E     H*      F#m\nTake me to the place I love, take me all the way\nF#m                  E    H*     F#m\nI don't ever want to feel like I did that day\nF#m                    E     H*      F#m       E  H  C#m  G#m A  E  H  C#m  A\nTake me to the place I love, take me all the way, yeah, yeah, yeah\n\n[Verse 3]\nE         H                  C#m    G#m A\nIt's hard to believe that there's nobody out there\nE         H          C#m      A\nIt's hard to believe that I'm all alone\nE            H             C#m      G#m   A\nAt least I have her love, the city she loves me\nE         H       C#m       A     Emaj7\nLonely as I am, together we cry\n\n[Chorus]\nF#m                  E    H*     F#m\nWell, I don't ever want to feel like I did that day\nF#m                    E     H*      F#m\nTake me to the place I love, take me all the way\nF#m                  E    H*     F#m\nWell, I don't ever want to feel like I did that day\nF#m                    E     H*      F#m       A  Am  G  Fmaj7\nTake me to the place I love, take me all the way, yeah, yeah, yeah\n\n[Interlude]\nA   Am       G   Fmaj7\nOhh no, no no, yeah yeah\nA   Am       G   Fmaj7\nLove me, I say yeah yeah\nFmaj7*   E7   Gmaj7\n\n[Bridge]\nA                Am\nUnder the bridge downtown\nG           Fmaj7\n...is where I drew some blood\nA                Am\nUnder the bridge downtown\nG          Fmaj7\n...I could not get enough\nA                Am\nUnder the bridge downtown\nG         Fmaj7\n...forgot about my love\nA                Am\nUnder the bridge downtown\nG         Fmaj7\n...I gave my life away\n\n[Outro]\nA     Am    G    Fmaj7\n(way) yeah, yeah yeah\nA   Am            G    Fmaj7\nOhh no, no no no, yeah yeah\nA   Am             G    Fmaj7\nOhh no, I said, oh yeah yeah\nA  Am             G  Fmaj7\nHere I stay\nA  Am   G  Fmaj7  A  Am   G  Fmaj7\nA  Am   G  Fmaj7  A  Am   G  Fmaj7  A";
  const chordTable="Akkordgriffe aus deiner Vorlage (Bundzahlen je Saite, hohe e-Saite zuerst):\n\n             E    H   C#m  G#m   A  Emaj7 F#m   H*   Am   G  Fmaj7 Fmaj7*  E7 Gmaj7\ne-Saite      7    7    9    4    5    7    9    11   5    3    0    12    10   14\nH-Saite      9    7    9    4    5    9   10    12   5    3    1    10     9   12\nG-Saite      9    8    9    4    6    8   11    11   5    4    2    10     9   12\nD-Saite      9    9   11    6    7    9   11     9   7    5    3    10     9   12\nA-Saite      7    9   11    6    7    7    9     x   7    5    x     8     7   10\nE-Saite      x    7    9    4    5    x    x     x   5    3    x     x     x    x\n\nHinweis: Die Bundzahlen sind die konkreten Lagen der Vorlage, keine relative Griffdiagramm-Notation.";
+ const introTab = "e|---------------------------|---------------------------|\nH|-1----------1--------------|-0-------------------------|\nG|-------0-------0-----------|------------1--------------|\nD|----2-----2----------------|-------2-------2---2-0-----|\nA|-3-----------------2-0-----|----2-----2------------3-0-|\nE|-----------------------3-2-|-0-------------------------|\n\ne|-----------------------------|---------------------------|\nH|-1-----------1h3p1-----------|---------------------------|\nG|---------0---------0---------|------------1--------------|\nD|-----2-----2-----------2/4-4-|-------2-------2---2-0-----|\nA|-2/3---3---------------3/5-5-|----2-----2------------3-0-|\nE|-----------------------------|-0-------------------------|\n\ne|-----------------------------|---------------------------|\nH|-1------------1--------------|-0-------------------------|\nG|---------0-------0-----------|------------1--------------|\nD|-----2------2----------------|-------2-------2---2-0-----|\nA|-2/3---3-------------2-0-----|----2-----2------------3-0-|\nE|-------------------------3-2-|-0-------------------------|\n\ne|------------------------------|----------------------------|\nH|-1------------1h3p1-----------|----------------------------|\nG|---------0----------0---------|------------1-------1-------|\nD|-----2------2-----------2/4-4-|-------2-------2------2-----|\nA|-2/3---3----------------3/5-5-|----2-----2------2------2/5-|\nE|------------------------------|-0--------------------------|\n\nh = Hammer-on   p = Pull-off   / = Slide up";
+ const completeSongText = "[Intro · Standardstimmung, kein Capo]\\n"+introTab+"\\n\\n"+songText;
  return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="chords">Akkorde</button></nav>'+
- '<section class="pane active" data-content="play"><section class="section"><div class="sheet"><pre>'+songText+'</pre></div></section></section>'+
+ '<section class="pane active" data-content="play"><section class="section"><div class="song-view-tools"><button type="button" id="underBridgeViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button></div><div id="underBridgeClassicView"><div class="sheet"><pre id="underBridgeChordSource">'+completeSongText+'</pre></div></div><div id="underBridgeResponsiveView" class="responsive-song-view" hidden><p class="drag-hint">Akkorde lassen sich antippen und bei Bedarf verschieben. Tabulaturen können seitlich gescrollt werden.</p></div></section></section>'+
  '<section class="pane" data-content="chords"><section class="section"><h2>Akkordgriffe</h2><div class="sheet"><pre>'+chordTable+'</pre></div></section></section>';
 }
 
@@ -448,11 +451,10 @@ function hotdogPanes(){
  '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(song.chords)+'</section></section>'+
  '<section class="background"><details><summary>Hintergrund zum Song</summary><div class="story"><h3>Für einen Kinofilm geschrieben</h3><p>„Ein Hotdog unten am Hafen“ entstand für den Soundtrack zu Leander Haußmanns Film <em>Robert Zimmermann wundert sich über die Liebe</em> (2008). Die Single erschien am 8. August 2008; der Soundtrack folgte am 22. August.</p><h3>Eine Aufzählung mit eigener Dramaturgie</h3><p>Sven Regener beschreibt die Idee des Songs als eine Aufzählung von Dingen, die im Film passieren. Die scheinbar lose Folge aus Alltagsbeobachtungen, Orten und absurden Einfällen bildet so ein kleines Panorama der Filmwelt. Zugleich handeln die Lieder von Element of Crime für Regener immer auch von Menschen – hier klingt das besonders in der widersprüchlichen Zeile über Nähe und Abstand in einer Beziehung an.</p><div class="source-list"><strong>Quellen</strong><br><a href="https://www.universal-music.de/elementofcrime/musik/ein-hot-dog-unten-am-hafen-104049" target="_blank" rel="noopener">Universal Music – Single und Veröffentlichungsdatum</a><br><a href="https://www.unicross.uni-freiburg.de/sven-regener-im-interview/" target="_blank" rel="noopener">uniCROSS – Interview mit Sven Regener</a><br><a href="https://www.element-of-crime.de/products/robert-zimmermann-wundert-sich-ueber-die-liebe-104165" target="_blank" rel="noopener">Element of Crime – Soundtrack-Veröffentlichung</a><p class="hint">Vorlage für Songtext und Akkordsetzung: Ultimate Guitar.</p></div></div></details></section>';
 }
-function teenageResponsiveMarkup(){
- const source=document.getElementById("teenageChordSource");
+function responsiveMarkupFromText(sourceId,chordNames){
+ const source=document.getElementById(sourceId);
  if(!source)return "";
- const lines=source.textContent.split("\n"),out=[];
- const chordPattern=/^(?:E|H|A|C#m|G#m|Asus2|F#m)$/;
+ const lines=source.textContent.split("\n"),out=[],chordSet=new Set(chordNames);
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  let pending=[];
  const flushPending=()=>{if(pending.length){out.push('<div class="lyric-card"><div class="lyric-instrumental">'+esc(pending.map(x=>x.chord).join(" · "))+'</div></div>');pending=[];}};
@@ -463,8 +465,7 @@ function teenageResponsiveMarkup(){
    flushPending();
    const close=trim.indexOf("]");
    out.push('<div class="lyric-card"><div class="verse-label">'+esc(trim.slice(1,close))+'</div></div>');
-   const rest=trim.slice(close+1).trim();
-   if(!rest)continue;
+   if(!trim.slice(close+1).trim())continue;
   }
   if(/^[eHBGDA]\|/.test(trim)){
    flushPending();
@@ -474,7 +475,7 @@ function teenageResponsiveMarkup(){
    continue;
   }
   const tokens=[...line.matchAll(/\S+/g)];
-  if(tokens.length&&tokens.every(t=>chordPattern.test(t[0]))){
+  if(tokens.length&&tokens.every(t=>chordSet.has(t[0]))){
    pending=tokens.map(t=>({chord:t[0],col:t.index}));
    continue;
   }
@@ -491,6 +492,9 @@ function teenageResponsiveMarkup(){
  }
  flushPending();
  return out.join("");
+}
+function teenageResponsiveMarkup(){
+ return responsiveMarkupFromText("teenageChordSource",["E","H","A","C#m","G#m","Asus2","F#m"]);
 }
 
 function enableChordDragging(viewId,storageKey){
@@ -559,6 +563,8 @@ function render(){
  root.innerHTML=overview+songs.map(s=>{const release=s.artist.match(/\\s·\\s(\\d{4})$/)?.[1]||"";const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><img class="song-cover" src="'+covers[s.id]+'" alt="Albumcover: '+album+'" loading="lazy"><div class="song-heading-copy"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.id==="hotdog"?hotdogPanes():(s.id==="teenage-dirtbag"||s.id==="norwegian-wood"||s.id==="under-the-bridge")?s.html:s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
  const hotdogView=document.getElementById("hotdogResponsiveView");if(hotdogView)hotdogView.innerHTML+=hotdogResponsiveMarkup();
  const teenageView=document.getElementById("teenageResponsiveView");if(teenageView)teenageView.innerHTML+=teenageResponsiveMarkup();
+ const norwegianView=document.getElementById("norwegianResponsiveView");if(norwegianView)norwegianView.innerHTML+=responsiveMarkupFromText("norwegianChordSource",["D","C","G","Dm","Em","A"]);
+ const underBridgeView=document.getElementById("underBridgeResponsiveView");if(underBridgeView)underBridgeView.innerHTML+=responsiveMarkupFromText("underBridgeChordSource",["E","H","H*","C#m","G#m","A","Emaj7","F#m","Am","G","Fmaj7","Fmaj7*","E7","Gmaj7","D","F#"]);
  const showSong=id=>{
    root.querySelector("#songOverview").hidden=true;
    root.querySelectorAll(".song").forEach(x=>x.classList.toggle("active",x.id==="song-"+id));
@@ -579,7 +585,7 @@ function render(){
  document.getElementById("brandHome").addEventListener("click",showOverview);
  document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("active",selected);pane.removeAttribute("hidden");pane.style.setProperty("display",selected?"block":"none","important");});}));
  const toggles=[{button:"songViewToggle",classic:"classicSongView",responsive:"responsiveSongView"},{button:"landslideViewToggle",classic:"landslideClassicView",responsive:"landslideResponsiveView"},
-{button:"hotdogViewToggle",classic:"hotdogClassicView",responsive:"hotdogResponsiveView"},{button:"teenageViewToggle",classic:"teenageClassicView",responsive:"teenageResponsiveView"}];
+{button:"hotdogViewToggle",classic:"hotdogClassicView",responsive:"hotdogResponsiveView"},{button:"teenageViewToggle",classic:"teenageClassicView",responsive:"teenageResponsiveView"},{button:"norwegianViewToggle",classic:"norwegianClassicView",responsive:"norwegianResponsiveView"},{button:"underBridgeViewToggle",classic:"underBridgeClassicView",responsive:"underBridgeResponsiveView"}];
  toggles.forEach(item=>{const button=document.getElementById(item.button);if(!button)return;const classic=document.getElementById(item.classic);const responsive=document.getElementById(item.responsive);button.addEventListener("click",()=>{const showResponsive=responsive.hidden;responsive.hidden=!showResponsive;classic.hidden=showResponsive;button.setAttribute("aria-pressed",String(showResponsive));button.textContent=showResponsive?"Zur ursprünglichen Ansicht wechseln":"Responsiven Lesemodus anzeigen";});});
 }
 render();
@@ -587,4 +593,6 @@ enableChordDragging("responsiveSongView","guitar-songbook-wish-chord-positions-v
 enableChordDragging("landslideResponsiveView","guitar-songbook-landslide-chord-positions-v1");
 enableChordDragging("hotdogResponsiveView","guitar-songbook-hotdog-chord-positions-v1");
 enableChordDragging("teenageResponsiveView","guitar-songbook-teenage-dirtbag-chord-positions-v1");
+enableChordDragging("norwegianResponsiveView","guitar-songbook-norwegian-wood-chord-positions-v1");
+enableChordDragging("underBridgeResponsiveView","guitar-songbook-under-the-bridge-chord-positions-v1");
 </script></body></html>
