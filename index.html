@@ -24,18 +24,19 @@ button{cursor:pointer;font-family:inherit}
 .overview-heading{font-size:36px;font-weight:400;letter-spacing:-.025em;margin:28px 0 5px}
 .overview-intro{color:var(--muted);font:400 15px/1.5 'Source Sans 3',Arial,sans-serif;margin:0 0 22px}
 .overview-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.overview-group{margin:24px 0 30px}.overview-letter{font:600 16px 'Source Sans 3',Arial,sans-serif;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--line);padding:0 0 7px;margin:0 0 12px}
 .overview-song{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:17px 18px;color:var(--ink);transition:background .15s,border-color .15s}
 .overview-song strong{display:block;font:500 20px 'Source Sans 3',Arial,sans-serif;margin-bottom:3px}
 .overview-song span{font:400 14px 'Source Sans 3',Arial,sans-serif;color:var(--muted)}
 .overview-song:hover{background:var(--accent-soft);border-color:#e7d57a}
 .back-overview{border:0;background:transparent;color:var(--muted);font:500 14px 'Source Sans 3',Arial,sans-serif;padding:0;margin:0 0 18px}
-.song-heading{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:stretch;padding:18px 0 17px;border-bottom:1px solid var(--line)}
-.song-cover{display:block;width:180px;height:180px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#f2f0e9}
+.song-heading{display:grid;grid-template-columns:126px minmax(0,1fr);gap:18px;align-items:stretch;padding:18px 0 17px;border-bottom:1px solid var(--line)}
+.song-cover{display:block;width:126px;height:126px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f2f0e9}
 .song-heading-copy{min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:2px 0}
 .song-heading-copy h1{margin:5px 0;font-size:clamp(34px,5vw,44px);line-height:1.08}
 .song-subline{font:400 15px 'Source Sans 3',Arial,sans-serif;color:var(--muted);margin-top:3px}
-@media(max-width:600px){.song-heading{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px 0}.song-cover{width:112px;height:112px;border-radius:7px}.song-heading-copy{padding:0}.song-heading-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.05;margin:3px 0}.song-heading-copy .artist{font-size:14px}.song-heading-copy .song-subline{font-size:13px;line-height:1.3}}
-@media(max-width:360px){.song-heading{grid-template-columns:92px minmax(0,1fr);gap:11px}.song-cover{width:92px;height:92px}.song-heading-copy h1{font-size:24px}}
+@media(max-width:600px){.song-heading{grid-template-columns:78px minmax(0,1fr);gap:12px;padding:14px 0}.song-cover{width:78px;height:78px;border-radius:7px}.song-heading-copy{padding:0}.song-heading-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.05;margin:3px 0}.song-heading-copy .artist{font-size:14px}.song-heading-copy .song-subline{font-size:13px;line-height:1.3}}
+@media(max-width:360px){.song-heading{grid-template-columns:64px minmax(0,1fr);gap:10px}.song-cover{width:64px;height:64px}.song-heading-copy h1{font-size:24px}}
 .play-info{display:flex;gap:9px;flex-wrap:wrap;padding:14px 0 17px;border-bottom:1px solid var(--line)}
 .play-info-label{width:100%;font:600 11px 'Source Sans 3',Arial,sans-serif;letter-spacing:.08em;color:var(--muted);margin:0 0 0}
 .play-tag{display:inline-flex;align-items:center;gap:7px;background:#f2f0e9;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font:500 14px 'Source Sans 3',Arial,sans-serif;color:#41423d}
@@ -544,7 +545,9 @@ function enableChordDragging(viewId,storageKey){
 function render(){
  const nav=document.getElementById("songNav"),root=document.getElementById("songs");
  nav.innerHTML='<button type="button" id="backToOverview">← Übersicht</button>';
- const overview='<section class="song-overview" id="songOverview"><h1 class="overview-heading">Songbook</h1><div class="overview-list">'+[...songs].sort((a,b)=>a.title.localeCompare(b.title,"de",{sensitivity:"base"})).map(s=>'<button class="overview-song" type="button" data-open-song="'+s.id+'"><strong>'+s.title+'</strong><span>'+s.artist+'</span></button>').join("")+'</div></section>';
+ const sortedSongs=[...songs].sort((a,b)=>a.title.localeCompare(b.title,"de",{sensitivity:"base"}));
+ const letters=[...new Set(sortedSongs.map(s=>s.title.charAt(0).toLocaleUpperCase("de")))];
+ const overview='<section class="song-overview" id="songOverview"><h1 class="overview-heading">Songbook</h1>'+letters.map(letter=>'<section class="overview-group"><h2 class="overview-letter">'+letter+'</h2><div class="overview-list">'+sortedSongs.filter(s=>s.title.charAt(0).toLocaleUpperCase("de")===letter).map(s=>'<button class="overview-song" type="button" data-open-song="'+s.id+'"><strong>'+s.title+'</strong><span>'+s.artist+'</span></button>').join("")+'</div></section>').join("")+'</section>';
  const covers={wish:"https://cdn-p.smehost.net/sites/32e920f5b07d4aeda92f44c5c1086bd6/wp-content/uploads/2025/09/Pink-Floyd_Wish-You-Were-Here.jpg",landslide:"https://media.s-bol.com/j2v5wp2RGGOR/1200x1200.jpg",hotdog:"https://i.scdn.co/image/ab67616d0000b27331b0ab456b47a61bff333bd1",lithium:"https://coverartarchive.org/release/8e061dc4-790e-4587-ba53-011e7852f88d/front-500","teenage-dirtbag":"https://i.scdn.co/image/ab67616d0000b273a58093e24b1dcd181071d1b0","norwegian-wood":"https://knickknackrecords.com/cdn/shop/products/The_Beatles_Rubber_Soul_500x500.jpg?v=1491197099","under-the-bridge":"https://media.s-bol.com/Bg8OM0YDP06o/1200x1194.jpg"};
  root.innerHTML=overview+songs.map(s=>{const release=s.artist.match(/\\s·\\s(\\d{4})$/)?.[1]||"";const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><img class="song-cover" src="'+covers[s.id]+'" alt="Albumcover: '+album+'" loading="lazy"><div class="song-heading-copy"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.id==="hotdog"?hotdogPanes():(s.id==="teenage-dirtbag"||s.id==="norwegian-wood"||s.id==="under-the-bridge")?s.html:s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
  const hotdogView=document.getElementById("hotdogResponsiveView");if(hotdogView)hotdogView.innerHTML+=hotdogResponsiveMarkup();
