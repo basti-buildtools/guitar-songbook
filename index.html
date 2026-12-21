@@ -196,7 +196,7 @@ function lithiumHtml(){
  const intro="e|---------------------------------------------------------------------------|\nB|---------------------------------------------------------------------------|\nG|-------7--7--7-------------------4--4--4-----------------------------------|\nD|-------7--7--7------4--4--4------4--4--4------5--5--5----------------------|\nA|-------5--5--5------4--4--4------2--2--2------5--5--5----------------------|\nE|--------------------2--2--2-------------------3--3--3----------------------|\n\ne|---------------------------------------------------------------------------|\nB|---------------------------------------------------------------------------|\nG|---------------------------------------------------------------------------|\nD|-------8--8--8------10-10-10-----7--7--7------10-10-10---------------------|\nA|-------8--8--8------10-10-10-----7--7--7------10-10-10---------------------|\nE|-------6--6--6------8--8--8------5--5--5------8--8--8----------------------|\n\ne|---------------------------------------------------------------------------|\nB|---------------------------------------------------------------------------|\nG|-------7--7--7-------------------4--4--4-----------------------------------|\nD|-------7--7--7------4--4--4------4--4--4------5--5--5----------------------|\nA|-------5--5--5------4--4--4------2--2--2------5--5--5----------------------|\nE|--------------------2--2--2-------------------3--3--3----------------------|\n\ne|---------------------------------------------------------------------------|\nB|---------------------------------------------------------------------------|\nG|---------------------------------------------------------------------------|\nD|-------8--8--8------10-10-10-----7--7--7------10-10-10---------------------|\nA|-------8--8--8------10-10-10-----7--7--7------10-10-10---------------------|\nE|-------6--6--6------8--8--8------5--5--5------8--8--8----------------------|";
  const songChords=[["D","xx0232"],["F#m","244222"],["Bm","x24432"],["G","320003"],["Bb","x13331"],["C","x32010"],["A","x02220"]];
  return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="intro">Intro</button><button type="button" data-pane="chords">Akkorde</button></nav>'+
- '<section class="pane active" data-content="play"><section class="section"><h2>Songtext</h2><div class="sheet"><pre>'+formattedLyrics+'</pre></div></section></section>'+
+ '<section class="pane active" data-content="play"><section class="section"><div class="song-view-tools"><button type="button" id="lithiumViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button></div><div id="lithiumClassicView"><div class="sheet"><pre id="lithiumChordSource">'+formattedLyrics+'</pre></div></div><div id="lithiumResponsiveView" class="responsive-song-view" hidden><p class="drag-hint">Akkorde antippen und bei Bedarf auf ein anderes Wort ziehen.</p></div></section></section>'+
  '<section class="pane" data-content="intro"><section class="section"><h2>Intro · Originalstimmung</h2><p class="hint">E A D G H E · Kein Capo. Die Tabulatur ist unverändert aus deiner Vorlage übernommen.</p><div class="sheet"><pre>'+intro+'</pre></div></section></section>'+
  '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards(songChords)+'</section></section>'+
  '<section class="background"><details><summary>Hintergrund / Spielhinweise</summary><div class="story"><p>In der Originalversion wird der Song laut deiner Vorlage in Dropped D gespielt und beginnt mit einem E-Akkord. Für diese Spielweise muss die Gitarre einen Ganzton tiefer gestimmt und die Akkorde einen Ganzton höher transponiert werden.</p><p>Für mehr Dynamik können die Saiten im Intro und in den Strophen gedämpft gespielt werden; in den „Yeah“-Zeilen wird normal angeschlagen.</p></div></details></section>';
@@ -347,7 +347,7 @@ function underTheBridgeHtml(){
  const completeSongText = "[Intro · Standardstimmung, kein Capo]\\n"+introTab+"\\n\\n"+songText;
  return '<nav class="section-nav" aria-label="Songbereiche"><button type="button" class="active" data-pane="play">Songtext</button><button type="button" data-pane="chords">Akkorde</button></nav>'+
  '<section class="pane active" data-content="play"><section class="section"><div class="song-view-tools"><button type="button" id="underBridgeViewToggle" aria-pressed="false">Responsiven Lesemodus anzeigen</button></div><div id="underBridgeClassicView"><div class="sheet"><pre id="underBridgeChordSource">'+completeSongText+'</pre></div></div><div id="underBridgeResponsiveView" class="responsive-song-view" hidden><p class="drag-hint">Akkorde lassen sich antippen und bei Bedarf verschieben. Tabulaturen können seitlich gescrollt werden.</p></div></section></section>'+
- '<section class="pane" data-content="chords"><section class="section"><h2>Akkordgriffe</h2><div class="sheet"><pre>'+chordTable+'</pre></div></section></section>';
+ '<section class="pane" data-content="chords"><section class="section"><h2>Akkordübersicht</h2><p class="hint">Alle im Song verwendeten Griffe auf einen Blick.</p>'+chordCards([["E","779997"],["H","797997"],["C#m","9991199"],["G#m","446664"],["A","556775"],["Emaj7","798977"],["F#m","910119"],["H*","1112912"],["Am","55775"],["G","334553"],["Fmaj7","0123xx"],["Fmaj7*","1210108"],["E7","10997"],["Gmaj7","1412121210"]])+'</section></section>';
 }
 
 const songs = [
@@ -459,19 +459,23 @@ function responsiveMarkupFromText(sourceId,chordNames){
  let pending=[];
  const flushPending=()=>{if(pending.length){out.push('<div class="lyric-card"><div class="lyric-instrumental">'+esc(pending.map(x=>x.chord).join(" · "))+'</div></div>');pending=[];}};
  for(let i=0;i<lines.length;i++){
-  const line=lines[i],trim=line.trim();
+  let line=lines[i],trim=line.trim();
   if(!trim){flushPending();continue;}
   if(/^\[[^\]]+\]/.test(trim)){
    flushPending();
    const close=trim.indexOf("]");
    out.push('<div class="lyric-card"><div class="verse-label">'+esc(trim.slice(1,close))+'</div></div>');
-   if(!trim.slice(close+1).trim())continue;
+   line=trim.slice(close+1).trim();trim=line;
+   if(!trim)continue;
+   const headingTokens=[...line.matchAll(/\S+/g)];
+   if(headingTokens.length&&headingTokens.every(t=>chordSet.has(t[0]))){out.push('<div class="lyric-card lyric-instrumental">'+esc(headingTokens.map(t=>t[0]).join(" · "))+'</div>');continue;}
   }
-  if(/^[eHBGDA]\|/.test(trim)){
+  if(/^[eEHBGDA]\|/.test(trim)){
    flushPending();
    const tab=[trim];
-   while(i+1<lines.length&&/^[eHBGDA]\|/.test(lines[i+1].trim()))tab.push(lines[++i].trim());
-   out.push('<div class="sheet responsive-tab"><pre>'+esc(tab.join("\n"))+'</pre></div>');
+   while(i+1<lines.length&&/^[eEHBGDA]\|/.test(lines[i+1].trim()))tab.push(lines[++i].trim());
+   const visibleTab=tab.filter(row=>/[0-9xXhHpP/\\\\]/.test(row.slice(row.indexOf("|")+1)));
+   if(visibleTab.length)out.push('<div class="sheet responsive-tab"><pre>'+esc(visibleTab.join("\n"))+'</pre></div>');
    continue;
   }
   const tokens=[...line.matchAll(/\S+/g)];
@@ -562,7 +566,7 @@ function render(){
  const covers={wish:"https://cdn-p.smehost.net/sites/32e920f5b07d4aeda92f44c5c1086bd6/wp-content/uploads/2025/09/Pink-Floyd_Wish-You-Were-Here.jpg",landslide:"https://media.s-bol.com/j2v5wp2RGGOR/1200x1200.jpg",hotdog:"assets/hotdog-cover.webp",lithium:"https://coverartarchive.org/release/8e061dc4-790e-4587-ba53-011e7852f88d/front-500","teenage-dirtbag":"https://i.scdn.co/image/ab67616d0000b273a58093e24b1dcd181071d1b0","norwegian-wood":"https://knickknackrecords.com/cdn/shop/products/The_Beatles_Rubber_Soul_500x500.jpg?v=1491197099","under-the-bridge":"https://media.s-bol.com/Bg8OM0YDP06o/1200x1194.jpg"};
  root.innerHTML=overview+songs.map(s=>{const release=s.artist.match(/\\s·\\s(\\d{4})$/)?.[1]||"";const artist=s.artist.replace(/\\s·\\s\\d{4}$/,"");const album=s.meta.find(x=>x.startsWith("Album:"))?.replace("Album: ","")||"";const play=s.meta.filter(x=>!x.startsWith("Album:"));return '<article class="song" id="song-'+s.id+'"><div class="song-heading"><img class="song-cover" src="'+covers[s.id]+'" alt="Albumcover: '+album+'" loading="lazy"><div class="song-heading-copy"><div class="artist">'+artist+'</div><h1>'+s.title+'</h1><div class="song-subline">'+[release,album?("Album: "+album):""].filter(Boolean).join(" · ")+'</div></div></div><div class="play-info"><div class="play-info-label">SPIELWEISE</div>'+play.map(x=>'<span class="play-tag">'+x+'</span>').join("")+'</div>'+(s.id==="wish"?wishPanes():s.id==="landslide"?landslidePanes():s.id==="hotdog"?hotdogPanes():(s.id==="teenage-dirtbag"||s.id==="norwegian-wood"||s.id==="under-the-bridge")?s.html:s.html+'<section class="section"><h2>Akkorde</h2>'+chordCards(s.chords)+'</section>')+'</article>';}).join("");
  const hotdogView=document.getElementById("hotdogResponsiveView");if(hotdogView)hotdogView.innerHTML+=hotdogResponsiveMarkup();
- const teenageView=document.getElementById("teenageResponsiveView");if(teenageView)teenageView.innerHTML+=teenageResponsiveMarkup();
+ const lithiumView=document.getElementById("lithiumResponsiveView");if(lithiumView)lithiumView.innerHTML+=responsiveMarkupFromText("lithiumChordSource",["D","F#m","Bm","G","Bb","C","A"]);\n const teenageView=document.getElementById("teenageResponsiveView");if(teenageView)teenageView.innerHTML+=teenageResponsiveMarkup();
  const norwegianView=document.getElementById("norwegianResponsiveView");if(norwegianView)norwegianView.innerHTML+=responsiveMarkupFromText("norwegianChordSource",["D","C","G","Dm","Em","A"]);
  const underBridgeView=document.getElementById("underBridgeResponsiveView");if(underBridgeView)underBridgeView.innerHTML+=responsiveMarkupFromText("underBridgeChordSource",["E","H","H*","C#m","G#m","A","Emaj7","F#m","Am","G","Fmaj7","Fmaj7*","E7","Gmaj7","D","F#"]);
  const showSong=id=>{
@@ -585,14 +589,14 @@ function render(){
  document.getElementById("brandHome").addEventListener("click",showOverview);
  document.querySelectorAll(".section-nav button[data-pane]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();const article=button.closest(".song");const target=button.getAttribute("data-pane");article.querySelectorAll(".section-nav button[data-pane]").forEach(x=>x.classList.toggle("active",x===button));article.querySelectorAll(".pane[data-content]").forEach(pane=>{const selected=pane.getAttribute("data-content")===target;pane.classList.toggle("active",selected);pane.removeAttribute("hidden");pane.style.setProperty("display",selected?"block":"none","important");});}));
  const toggles=[{button:"songViewToggle",classic:"classicSongView",responsive:"responsiveSongView"},{button:"landslideViewToggle",classic:"landslideClassicView",responsive:"landslideResponsiveView"},
-{button:"hotdogViewToggle",classic:"hotdogClassicView",responsive:"hotdogResponsiveView"},{button:"teenageViewToggle",classic:"teenageClassicView",responsive:"teenageResponsiveView"},{button:"norwegianViewToggle",classic:"norwegianClassicView",responsive:"norwegianResponsiveView"},{button:"underBridgeViewToggle",classic:"underBridgeClassicView",responsive:"underBridgeResponsiveView"}];
+{button:"hotdogViewToggle",classic:"hotdogClassicView",responsive:"hotdogResponsiveView"},{button:"lithiumViewToggle",classic:"lithiumClassicView",responsive:"lithiumResponsiveView"},{button:"teenageViewToggle",classic:"teenageClassicView",responsive:"teenageResponsiveView"},{button:"norwegianViewToggle",classic:"norwegianClassicView",responsive:"norwegianResponsiveView"},{button:"underBridgeViewToggle",classic:"underBridgeClassicView",responsive:"underBridgeResponsiveView"}];
  toggles.forEach(item=>{const button=document.getElementById(item.button);if(!button)return;const classic=document.getElementById(item.classic);const responsive=document.getElementById(item.responsive);button.addEventListener("click",()=>{const showResponsive=responsive.hidden;responsive.hidden=!showResponsive;classic.hidden=showResponsive;button.setAttribute("aria-pressed",String(showResponsive));button.textContent=showResponsive?"Zur ursprünglichen Ansicht wechseln":"Responsiven Lesemodus anzeigen";});});
 }
 render();
 enableChordDragging("responsiveSongView","guitar-songbook-wish-chord-positions-v1");
 enableChordDragging("landslideResponsiveView","guitar-songbook-landslide-chord-positions-v1");
 enableChordDragging("hotdogResponsiveView","guitar-songbook-hotdog-chord-positions-v1");
-enableChordDragging("teenageResponsiveView","guitar-songbook-teenage-dirtbag-chord-positions-v1");
+enableChordDragging("lithiumResponsiveView","guitar-songbook-lithium-chord-positions-v1");\nenableChordDragging("teenageResponsiveView","guitar-songbook-teenage-dirtbag-chord-positions-v1");
 enableChordDragging("norwegianResponsiveView","guitar-songbook-norwegian-wood-chord-positions-v1");
 enableChordDragging("underBridgeResponsiveView","guitar-songbook-under-the-bridge-chord-positions-v1");
 </script></body></html>
