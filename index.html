@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f1e9">
-<title>STEREO SOFAS</title>
+<title>wozi</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 :root{--paper:#fbfaf7;--ink:#20211f;--muted:#777870;--line:#e4e1d9;--accent:#f2c814;--accent-dark:#292820;--accent-soft:#fff5c7;--card:#fffefa}
@@ -84,7 +84,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 </style>
 </head>
 <body><div class="shell">
-<header><button type="button" class="brand" id="brandHome" aria-label="Zur Songübersicht"><svg class="brand-mark" viewBox="0 0 64 54" aria-label="Sofa-Signet" role="img"><path d="M12 25V17C12 10 17 6 24 6H40C47 6 52 10 52 17V25" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 25C4 25 3 29 3 34V39C3 43 6 46 10 46H54C58 46 61 43 61 39V34C61 29 60 25 56 25C52 25 50 28 50 32V35H14V32C14 28 12 25 8 25Z" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 35H50M12 46V51M52 46V51" fill="none" stroke="#20211f" stroke-width="3.5" stroke-linecap="round"/><circle cx="25" cy="17" r="2" fill="#20211f"/><circle cx="32" cy="17" r="2" fill="#20211f"/><circle cx="39" cy="17" r="2" fill="#20211f"/></svg><b>STEREO SOFAS</b></button><div class="version">VERSION 4.0</div></header>
+<header><button type="button" class="brand" id="brandHome" aria-label="Zur Songübersicht"><svg class="brand-mark" viewBox="0 0 64 54" aria-label="Sofa-Signet" role="img"><path d="M12 25V17C12 10 17 6 24 6H40C47 6 52 10 52 17V25" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 25C4 25 3 29 3 34V39C3 43 6 46 10 46H54C58 46 61 43 61 39V34C61 29 60 25 56 25C52 25 50 28 50 32V35H14V32C14 28 12 25 8 25Z" fill="#f2c814" stroke="#20211f" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 35H50M12 46V51M52 46V51" fill="none" stroke="#20211f" stroke-width="3.5" stroke-linecap="round"/><circle cx="25" cy="17" r="2" fill="#20211f"/><circle cx="32" cy="17" r="2" fill="#20211f"/><circle cx="39" cy="17" r="2" fill="#20211f"/></svg><b>wozi</b></button><div class="version">VERSION 4.0</div></header>
 <nav class="song-nav" id="songNav" aria-label="Zur Übersicht"></nav><main id="songs"></main>
 <div class="footer"><span>Guitar Songbook · Version 4.0</span></div></div>
 <script>
@@ -426,7 +426,7 @@ function teenageResponsiveMarkup(){
   const words=tokens.filter(t=>!chordPattern.test(t[0]));
   if(chords.length&&words.length){
    const parts=words.map(w=>({chord:"",word:esc(w[0])}));
-   chords.forEach(c=>{let target=words.findIndex(w=>w.index>c.index);if(target<0)target=parts.length-1;if(target>=0)parts[target].chord=c[0];});
+   chords.forEach((c,index)=>{if(index<parts.length)parts[index].chord=c[0];});
    out.push(verse("",[parts.map(p=>[p.chord,p.word])]));
   }else if(chords.length){
    out.push('<div class="lyric-card"><div class="lyric-instrumental">'+esc(content.replace(/\s+/g," · "))+'</div></div>');
