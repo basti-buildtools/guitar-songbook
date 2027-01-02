@@ -131,6 +131,23 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 .string-practice{background:#f2f0e9;border-radius:8px;padding:12px 14px;margin:12px 0}
 @media(max-width:600px){.lesson-card#lesson-02 .note-pills{grid-template-columns:repeat(3,minmax(0,1fr))}.fretboard{min-width:470px}.fretboard td{height:43px}.fretboard th:first-child{width:105px}}
 
+
+/* Saitenschule – erste Fassung */
+.string-school-nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.string-school-nav button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;font:600 14px 'Source Sans 3',Arial,sans-serif;color:var(--ink)}
+.string-school-nav button.active{background:var(--accent);border-color:var(--accent)}
+.string-lesson-panel[hidden]{display:none!important}
+.string-lesson-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,24px);margin:12px 0}
+.string-lesson-panel h3{margin:0 0 7px;font:600 19px 'Source Sans 3',Arial,sans-serif}
+.string-note-list{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.string-note{min-width:88px;background:#f2f0e9;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+.string-note strong{display:block;font:600 23px 'Source Sans 3',Arial,sans-serif}
+.string-note span{font-size:12px;color:var(--muted)}
+.string-fretline{font:500 14px ui-monospace,monospace;color:var(--muted);margin:10px 0}
+.rhythm-example{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.rhythm-example span{display:grid;place-items:center;min-width:65px;min-height:62px;border:1px solid var(--line);border-radius:8px;background:#f2f0e9;padding:7px;font-size:13px;text-align:center}
+@media(max-width:600px){.string-school-nav button{flex:1 1 27%;padding:9px 7px}.string-note{min-width:78px}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -196,7 +213,59 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:r
 <div class="lesson-summary"><strong>Ausblick auf Lektion 3</strong><br>Wir verbinden das Griffbrett mit dem Notensystem: Wo liegen die Gitarrentöne auf den Notenlinien, und wie findest du denselben Ton an verschiedenen Stellen?</div>
 </section>
 </section>
-<div class="footer"><span>Guitar Songbook · Version 4.1</span></div></div>
+
+<section class="lesson-card" id="string-school">
+<div class="practice-kicker">GRUNDLAGEN · DER ALTE UNTERRICHTSWEG</div>
+<h2>Saite für Saite</h2>
+<p>Wir lernen die Töne so kennen, wie es in deinem alten Gitarrenheft begonnen hat: eine Saite nach der anderen. Erst die leere Saite, dann einzelne Töne in den ersten Bünden. Lies den Ton, finde ihn auf dem Griffbrett und spiele die kleine Folge langsam.</p>
+<nav class="string-school-nav" aria-label="Gitarrensaite auswählen">
+<button type="button" class="active" data-string="1">1 · e</button><button type="button" data-string="2">2 · h</button><button type="button" data-string="3">3 · g</button><button type="button" data-string="4">4 · D</button><button type="button" data-string="5">5 · A</button><button type="button" data-string="6">6 · E</button>
+</nav>
+<div class="string-lesson-panel" data-string-panel="1">
+<h3>1. Saite – die hohe e-Saite</h3><p>Die leere Saite klingt E. Im ersten Bund spielst du F, im dritten Bund G.</p>
+<div class="string-note-list"><div class="string-note"><strong>E</strong><span>leer · 0</span></div><div class="string-note"><strong>F</strong><span>1. Bund</span></div><div class="string-note"><strong>G</strong><span>3. Bund</span></div></div>
+<p class="string-fretline">Tonfolge: E – F – G</p>
+<div class="lesson-exercise" data-school-exercise="1" data-correct="F"><div class="exercise-question">Welcher Ton liegt auf der hohen e-Saite im 1. Bund?</div><div class="answer-options"><button data-answer="E">E</button><button data-answer="F">F</button><button data-answer="G">G</button></div><p class="exercise-feedback" aria-live="polite"></p></div>
+</div>
+<div class="string-lesson-panel" data-string-panel="2" hidden>
+<h3>2. Saite – die h-Saite</h3><p>Die leere Saite klingt H. Im ersten Bund liegt C, im dritten Bund D.</p>
+<div class="string-note-list"><div class="string-note"><strong>H</strong><span>leer · 0</span></div><div class="string-note"><strong>C</strong><span>1. Bund</span></div><div class="string-note"><strong>D</strong><span>3. Bund</span></div></div>
+<p class="string-fretline">Tonfolge: H – C – D</p>
+<div class="lesson-exercise" data-school-exercise="2" data-correct="D"><div class="exercise-question">Welcher Ton liegt auf der h-Saite im 3. Bund?</div><div class="answer-options"><button data-answer="C">C</button><button data-answer="D">D</button><button data-answer="E">E</button></div><p class="exercise-feedback" aria-live="polite"></p></div>
+</div>
+<div class="string-lesson-panel" data-string-panel="3" hidden>
+<h3>3. Saite – die g-Saite</h3><p>Die leere Saite klingt G. Im zweiten Bund liegt A. Dein altes Heft führt diese beiden Töne zunächst ein.</p>
+<div class="string-note-list"><div class="string-note"><strong>G</strong><span>leer · 0</span></div><div class="string-note"><strong>A</strong><span>2. Bund</span></div></div>
+<p class="string-fretline">Tonfolge: G – A</p>
+<div class="lesson-exercise" data-school-exercise="3" data-correct="A"><div class="exercise-question">Welcher Ton liegt auf der g-Saite im 2. Bund?</div><div class="answer-options"><button data-answer="G">G</button><button data-answer="A">A</button><button data-answer="H">H</button></div><p class="exercise-feedback" aria-live="polite"></p></div>
+</div>
+<div class="string-lesson-panel" data-string-panel="4" hidden>
+<h3>4. Saite – die D-Saite</h3><p>Die leere Saite klingt D. Im zweiten Bund liegt E, im dritten Bund F.</p>
+<div class="string-note-list"><div class="string-note"><strong>D</strong><span>leer · 0</span></div><div class="string-note"><strong>E</strong><span>2. Bund</span></div><div class="string-note"><strong>F</strong><span>3. Bund</span></div></div>
+<p class="string-fretline">Tonfolge: D – E – F</p>
+<div class="lesson-exercise" data-school-exercise="4" data-correct="E"><div class="exercise-question">Welcher Ton liegt auf der D-Saite im 2. Bund?</div><div class="answer-options"><button data-answer="D">D</button><button data-answer="E">E</button><button data-answer="F">F</button></div><p class="exercise-feedback" aria-live="polite"></p></div>
+</div>
+<div class="string-lesson-panel" data-string-panel="5" hidden>
+<h3>5. Saite – die A-Saite</h3><p>Die leere Saite klingt A. Im zweiten Bund liegt H, im dritten Bund C.</p>
+<div class="string-note-list"><div class="string-note"><strong>A</strong><span>leer · 0</span></div><div class="string-note"><strong>H</strong><span>2. Bund</span></div><div class="string-note"><strong>C</strong><span>3. Bund</span></div></div>
+<p class="string-fretline">Tonfolge: A – H – C</p>
+<div class="lesson-exercise" data-school-exercise="5" data-correct="C"><div class="exercise-question">Welcher Ton liegt auf der A-Saite im 3. Bund?</div><div class="answer-options"><button data-answer="H">H</button><button data-answer="C">C</button><button data-answer="D">D</button></div><p class="exercise-feedback" aria-live="polite"></p></div>
+</div>
+<div class="string-lesson-panel" data-string-panel="6" hidden>
+<h3>6. Saite – die tiefe E-Saite</h3><p>Die leere Saite klingt E. Im ersten Bund liegt F, im dritten Bund G.</p>
+<div class="string-note-list"><div class="string-note"><strong>E</strong><span>leer · 0</span></div><div class="string-note"><strong>F</strong><span>1. Bund</span></div><div class="string-note"><strong>G</strong><span>3. Bund</span></div></div>
+<p class="string-fretline">Tonfolge: E – F – G</p>
+<div class="lesson-exercise" data-school-exercise="6" data-correct="G"><div class="exercise-question">Welcher Ton liegt auf der tiefen E-Saite im 3. Bund?</div><div class="answer-options"><button data-answer="E">E</button><button data-answer="F">F</button><button data-answer="G">G</button></div><p class="exercise-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="lesson-card" id="rhythm-basics">
+<div class="practice-kicker">GRUNDLAGEN · RHYTHMUS</div><h2>Die Notenwerte</h2>
+<p>Wenn du die Tonhöhen erkennst, kommt die zweite Frage dazu: Wie lange klingt ein Ton? In deinem Heft folgen darauf die Notenwerte und Übungen im 4/4-Takt.</p>
+<div class="rhythm-example"><span><strong>♩</strong>Viertelnote<br>1 Zählzeit</span><span><strong>𝅗𝅥</strong>Halbe Note<br>2 Zählzeiten</span><span><strong>𝅝</strong>Ganze Note<br>4 Zählzeiten</span></div>
+<p>Ein erster 4/4-Takt lässt sich zum Beispiel so zählen: <strong>1 – 2 – 3 – 4</strong>. Eine Viertelnote belegt einen Schlag, eine halbe Note zwei Schläge und eine ganze Note den gesamten Takt.</p>
+<div class="lesson-summary"><strong>Erst einmal langsam:</strong> Sprich beim Spielen laut mit und zähle gleichmäßig. Die Tonhöhe und der Rhythmus werden später in kleinen Melodien zusammengeführt.</div>
+</section>
+<div class="footer"><span>Guitar Songbook · Version 4.2</span></div></div>
 <script>
 const approvedIntro = `                      Em7                G
 e|------------------3-3----------------3-3---------|
@@ -668,6 +737,8 @@ function render(){
  const showArea=area=>{const isPractice=area==="practice";root.hidden=isPractice;nav.hidden=isPractice;practice.hidden=!isPractice;songbookTab.classList.toggle("active",!isPractice);practiceTab.classList.toggle("active",isPractice);window.scrollTo(0,0);};
  songbookTab.addEventListener("click",()=>showArea("songbook"));practiceTab.addEventListener("click",()=>showArea("practice"));
  practice.querySelectorAll(".lesson-exercise").forEach(exercise=>{const correct={line:"G",space:"C",sequence:"E-G-H-D-F"}[exercise.dataset.exercise];const feedback=exercise.querySelector(".exercise-feedback");exercise.querySelectorAll("button[data-answer]").forEach(button=>button.addEventListener("click",()=>{const ok=button.dataset.answer===correct;feedback.textContent=ok?"Richtig! Gut erkannt.":"Noch nicht ganz. Schau dir die Reihenfolge oben noch einmal an und probiere es erneut.";feedback.className="exercise-feedback "+(ok?"correct":"incorrect");}));});
+ practice.querySelectorAll(".string-school-nav button").forEach(button=>button.addEventListener("click",()=>{const id=button.dataset.string;practice.querySelectorAll(".string-school-nav button").forEach(b=>b.classList.toggle("active",b===button));practice.querySelectorAll(".string-lesson-panel").forEach(panel=>panel.hidden=panel.dataset.stringPanel!==id);}));
+ practice.querySelectorAll("[data-school-exercise]").forEach(exercise=>{const feedback=exercise.querySelector(".exercise-feedback");exercise.querySelectorAll("button[data-answer]").forEach(button=>button.addEventListener("click",()=>{const ok=button.dataset.answer===exercise.dataset.correct;feedback.textContent=ok?"Richtig! Gut erkannt.":"Noch nicht ganz. Schau dir die Töne dieser Saite noch einmal an.";feedback.className="exercise-feedback "+(ok?"correct":"incorrect");}));});
  practice.querySelectorAll(".string-exercise").forEach(exercise=>{const correct=exercise.dataset.correct;const feedback=exercise.querySelector(".exercise-feedback");exercise.querySelectorAll("button[data-answer]").forEach(button=>button.addEventListener("click",()=>{const ok=button.dataset.answer===correct;feedback.textContent=ok?"Richtig! Dieser Ton liegt dort.":"Noch nicht. Schau in der Griffbrett-Tabelle nach und versuche es erneut.";feedback.className="exercise-feedback "+(ok?"correct":"incorrect");}));});
  nav.innerHTML='<button type="button" id="backToOverview">← Übersicht</button>';
  const sortedSongs=[...songs].sort((a,b)=>a.title.localeCompare(b.title,"de",{sensitivity:"base"}));
