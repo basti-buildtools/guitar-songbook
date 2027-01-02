@@ -1,7 +1,7 @@
 # wozi · Guitar Songbook — Projektstatus
 
 Stand: 24.12.2026  
-Version der Web-App: 4.1  
+Version der Web-App: 4.2  
 Hauptbranch: `main`
 
 ## Zweck
@@ -32,6 +32,8 @@ Persönliches, schlankes Gitarren-Songbook mit einem ergänzenden Lernbereich. D
 - **Lektion 1 – Noten lesen:** Notensystem, Violinschlüssel, Linien- und Zwischenraumtöne sowie kurze Multiple-Choice-Übungen.
 - **Lektion 2 – Das Griffbrett / die sechs Saiten:** Leersaiten in Standardstimmung, Töne bis zum dritten Bund, sechs Einzelübungen (eine pro Saite) und zwei kurze Melodien.
 - Lektion 1 verweist nun auf Lektion 2; Lektion 2 gibt einen Ausblick auf die Verbindung von Notensystem und Griffbrett.
+- Erste Fassung der Saitenschule ergänzt: sechs einzeln anwählbare Saiten-Lektionen mit Tönen und kurzen Quizfragen, angelehnt an das alte Unterrichtsheft.
+- Grundlagen zu Viertel-, halben und ganzen Noten sowie zum Zählen im 4/4-Takt ergänzt.
 
 ## Musikalische Schreibweise
 
@@ -68,7 +70,8 @@ Töne bis zum dritten Bund:
 
 1. Lektion 2 auf Smartphone und Desktop visuell und funktional prüfen.
 2. Lernfortschritt und Rückmeldungen der Übungen bei Bedarf verbessern.
-3. Lektion 3 entwickeln: Notensystem und Griffbrett miteinander verbinden.
+3. Die Saitenschule um Notenbilder und echte Tonfolgen zum Spielen erweitern.
+4. Lektion 3 entwickeln: Notensystem und Griffbrett miteinander verbinden.
 4. Bei größeren Änderungen diese Datei aktualisieren.
 
 ## Arbeitsweise
